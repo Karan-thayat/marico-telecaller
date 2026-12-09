@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marico GT AI Telecalling — Evaluator view</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#16202a; --muted:#5b6875; --line:#d9dee4; --bg:#f4f6f8; --card:#fff; --brand:#0b6b53; --warn:#a15c00; --bad:#a3262a; --good:#0b6b53; --agent:#eaf4f1; --retailer:#eef1f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:10px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  .tag.good { color:var(--good); border-color:#b9dccf; background:#f0f8f5; } .tag.warn { color:var(--warn); border-color:#ecd3ab; background:#fdf6ea; } .tag.bad { color:var(--bad); border-color:#e6bcbd; background:#fbefef; }
+  main { display:grid; grid-template-columns: 330px minmax(380px,1fr) 400px; gap:12px; padding:12px 16px; align-items:start; }
+  @media (max-width:1100px) { main { grid-template-columns: 1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; }
+  button, select, input { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  button { cursor:pointer; } button.primary { background:var(--brand); border-color:var(--brand); color:#fff; } button.danger { color:var(--bad); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #retailers { max-height:46vh; overflow:auto; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  .ret { padding:6px 8px; border-bottom:1px solid var(--line); cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:2px 8px; }
+  .ret:hover { background:#f7f9fb; } .ret.sel { background:#e8f3ef; } .ret small { color:var(--muted); }
+  #detail { margin-top:8px; font-size:12.5px; } #detail table { width:100%; border-collapse:collapse; } #detail td, #detail th { padding:2px 4px; border-bottom:1px solid var(--line); text-align:left; }
+  #transcript { height:46vh; overflow:auto; border:1px solid var(--line); border-radius:6px; padding:8px; background:#fbfcfd; }
+  .msg { max-width:86%; padding:7px 10px; border-radius:10px; margin:6px 0; white-space:pre-wrap; }
+  .msg.agent { background:var(--agent); } .msg.retailer { background:var(--retailer); margin-left:auto; } .msg.system { background:#fff7e6; color:var(--warn); max-width:100%; font-size:12.5px; }
+  .msg small { display:block; color:var(--muted); font-size:11px; margin-bottom:2px; }
+  #mic { display:flex; align-items:center; gap:8px; margin:8px 0; }
+  #meter { flex:1; height:8px; background:#e6eaee; border-radius:4px; overflow:hidden; } #meter i { display:block; height:100%; width:0; background:var(--brand); }
+  table.basket { width:100%; border-collapse:collapse; } table.basket td, table.basket th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:left; } table.basket td.n, table.basket th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  pre { background:#0f1a22; color:#d7e3ea; padding:10px; border-radius:6px; overflow:auto; max-height:38vh; font-size:12px; margin:6px 0 0; }
+  .tabs button { border-radius:6px 6px 0 0; border-bottom:none; } .tabs button.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .hint { color:var(--muted); font-size:12px; }
+  #trailPane { max-height:30vh; overflow:auto; border:1px solid var(--line); border-radius:0 6px 6px 6px; font-size:12px; }
+  #trailPane table { width:100%; border-collapse:collapse; } #trailPane td, #trailPane th { padding:3px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  #trailPane td.k { color:var(--brand); word-break:break-word; max-width:110px; } #trailPane td.t { white-space:nowrap; color:var(--muted); font-variant-numeric:tabular-nums; }
+  #testVoice { margin:0 16px 16px; } #testVoice .cols { display:grid; grid-template-columns:repeat(3, minmax(240px, 1fr)); gap:14px; } @media (max-width:1100px) { #testVoice .cols { grid-template-columns:1fr; } }
+  #testVoice h3 { font-size:13px; margin:0 0 6px; } #testVoice textarea { width:100%; min-height:64px; font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  #testVoice ul { margin:4px 0 0; padding-left:18px; } .res { font-size:12.5px; margin-top:4px; min-height:1.2em; }
+  .banner.bad { background:#fdecea; border-color:#f1b0a8; } .banner code, #tvDiag code, #blocked code { background:#f3f3f3; padding:1px 4px; border-radius:3px; font-size:12px; word-break:break-all; }
+  #tvDiag { font-size:12.5px; margin:6px 0 0; padding-left:0; list-style:none; } #tvDiag li { margin-bottom:3px; } #tvDiag .ok { color:#1a7f37; } #tvDiag .no { color:#b42318; font-weight:600; }
+  #blocked { margin-top:8px; } #blocked .banner { margin:0; }
+  .banner { background:#fff7e6; border:1px solid #ecd3ab; border-radius:6px; padding:8px 10px; margin-bottom:8px; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; font-size:13px; } .kv b { color:var(--muted); font-weight:500; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Marico GT AI Telecalling</h1>
+  <span class="tag warn">Simulated call · no telephony</span>
+  <span class="tag warn">Synthetic data · mock OMS</span>
+  <span class="tag" id="nluTag">NLU: …</span>
+  <span class="tag" id="voiceTag">Voice: …</span>
+  <span class="tag warn" id="llmWarn" hidden></span>
+  <span style="flex:1"></span>
+  <label class="row">Demo clock (IST) <input type="datetime-local" id="clock" step="60"></label>
+  <button id="setClock">Set</button>
+  <button id="exportAll" title="Download every call, transcript, decision trail, order and task recorded in this demo as one text-only file.">Export evidence (.json)</button>
+  <button id="reset" class="danger" title="Rebuild all demo state from the untouched workbook">Reset demo state</button>
+</header>
+<main>
+  <section>
+    <h2>1 · Call list and eligibility</h2>
+    <div class="row">
+      <select id="filter"><option value="eligible">Eligible now</option><option value="all">All 100 retailers</option><option value="blocked">Blocked</option></select>
+      <input id="search" placeholder="Search ID / name / city" style="flex:1; min-width:110px">
+    </div>
+    <div id="retailers"></div>
+    <div id="detail" class="hint">Select a retailer to inspect history, stock and the reason they can or cannot be called.</div>
+    <div class="row" style="margin-top:8px">
+      <button id="start" class="primary" disabled>Start simulated call</button>
+      <label class="hint" title="Skips window, cadence, cool-down and retry waits. Do-not-call and opt-outs are never skipped."><input type="checkbox" id="override"> demo override</label>
+    </div>
+    <div id="blocked"></div>
+  </section>
+
+  <section>
+    <h2>2 · Live call</h2>
+    <div class="row">
+      <label>Voice <select id="mode"></select></label>
+      <span class="tag" id="callTag">no call</span><span class="tag" id="langTag">–</span><span class="tag" id="phaseTag">–</span>
+      <span style="flex:1"></span>
+      <button id="hangup" class="danger" disabled>Hang up (disconnect)</button>
+    </div>
+    <div id="mic"><span id="micState" class="tag">mic idle</span><div id="meter"><i></i></div>
+      <button id="stopSpeak" disabled title="Stops the assistant's voice at once. A read-back that was cut short cannot be confirmed; the assistant will read the order again.">Stop speaking / Correct order</button></div>
+    <div id="voiceBanner" class="banner bad" hidden></div>
+    <div id="resumeBanner" class="banner" hidden>This page was reloaded during call <b id="resumeSid"></b>. <button id="resumeBtn" class="primary">Reconnect to the call</button>
+      <span class="hint">Nothing said before the reload is assumed to have been heard; the open question is asked again.</span></div>
+    <div id="transcript"></div>
+    <form id="textForm" class="row" style="margin-top:8px">
+      <input id="text" placeholder="Text adapter (testing only — not evidence of voice)" style="flex:1" disabled autocomplete="off">
+      <button disabled id="send">Send</button>
+    </form>
+    <label class="hint" style="display:block; margin-top:6px"><input type="checkbox" id="duplex" checked> Let me interrupt while the assistant is speaking (local speech mode). Use headphones if the assistant keeps hearing itself.</label>
+    <p class="hint">The assistant speaks first. In local speech mode you can talk over it and it stops; in the other modes use “Stop speaking / Correct order”. Recognised words appear beside every turn. No microphone audio is stored.</p>
+  </section>
+
+  <section>
+    <h2>3 · Draft, outcome and tasks</h2>
+    <div class="kv" id="draftMeta"><b>Draft</b><span>–</span></div>
+    <table class="basket" id="basket"><thead><tr><th>SKU</th><th>Product · pack</th><th class="n">Qty</th><th class="n">Rate ₹</th><th class="n">Value ₹</th></tr></thead><tbody></tbody>
+      <tfoot><tr><th colspan="4">Total (billing price)</th><th class="n" id="total">0.00</th></tr></tfoot></table>
+    <div class="row" style="margin-top:10px"><b>Outcome</b> <span class="tag" id="outcome">–</span></div>
+    <pre id="orderJson">No order. An order appears here only after the retailer confirms the complete read-back.</pre>
+    <details style="margin-top:8px"><summary>Evaluator tool: change simulated distributor stock</summary>
+      <div class="row" style="margin-top:6px"><input id="stDist" placeholder="D007" size="5"><input id="stSku" placeholder="P006" size="5"><input id="stUnits" type="number" min="0" placeholder="units" style="width:80px"><button id="stSet">Set stock</button><span id="stMsg" class="hint"></span></div>
+    </details>
+    <div class="tabs row" style="margin-top:12px; gap:4px" id="tabs"></div>
+    <pre id="statePane" style="margin-top:0; max-height:26vh">…</pre>
+    <div id="trailPane" hidden></div>
+  </section>
+</main>
+<section id="testVoice">
+  <h2>4 · Test voice (human microphone check)</h2>
+  <div class="cols">
+    <div>
+      <h3>Device checks</h3>
+      <div class="row"><button id="tvMic">1. Check microphone</button><button id="tvSpeaker">2. Check speaker</button><button id="tvRecog">3. Say a sentence</button></div>
+      <div class="res" id="tvMicRes">Microphone: not checked.</div>
+      <div class="res" id="tvSpeakerRes">Speaker: not checked.</div>
+      <div class="res" id="tvRecogRes">Recognition: not checked.</div>
+      <div class="row" style="margin-top:6px"><button id="tvDiagBtn">Full voice check (server)</button><span class="hint">loads the speech models and runs a spoken round trip; up to a minute</span></div>
+      <ul id="tvDiag"></ul>
+      <p class="hint">Step 3 records one sentence, shows the words the recogniser heard and discards the audio. Raw audio is never saved or exported; this app offers no audio recording option.</p>
+    </div>
+    <div>
+      <h3>Provider and model readiness</h3>
+      <ul id="tvReady" class="hint"><li>…</li></ul>
+      <h3 style="margin-top:10px">Run a test call</h3>
+      <p class="hint">Pick a retailer in panel 1 (R064 for Hindi, R028 for Marathi, R023 for a second Hindi outlet), choose “Local speech”, then use Start / Hang up in panels 1–2 and “Reset demo state” in the header.
+        The test sheet in <code>docs/12_human_voice_test_sheet.md</code> lists what to say and what must be saved.</p>
+    </div>
+    <div>
+      <h3>Record what you observed</h3>
+      <div class="row"><label>This call <select id="tvVerdict"><option value="not judged">not judged</option><option value="worked as expected">worked as expected</option><option value="problem observed">problem observed</option></select></label>
+        <input id="tvScenario" placeholder="Scenario (e.g. happy path)" style="flex:1; min-width:120px"></div>
+      <textarea id="tvNotes" placeholder="What you said, what the assistant did, anything wrong (optional)"></textarea>
+      <div class="row" style="margin-top:6px"><button id="tvSave">Save note for this call</button><button id="tvDownload" class="primary">Download test record (.json)</button><span class="hint" id="tvCount">0 calls in this record</span></div>
+      <p class="hint">The record holds text only: recognised words, assistant replies, the decision trail, saved orders and tasks, your notes and the device checks.</p>
+    </div>
+  </div>
+</section>
+<script src="/static/app.js"></script>
+</body>
+</html>

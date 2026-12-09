@@ -1,0 +1,40 @@
+== A. models folder empty ==
+[FAIL] Models folder: /tmp/no_models does not exist
+       fix: "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py
+[FAIL] Speech recognition model (encoder): /tmp/no_models/sherpa-onnx-whisper-small/small-encoder.int8.onnx is missing
+       fix: "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py
+[FAIL] Speech recognition model (decoder): /tmp/no_models/sherpa-onnx-whisper-small/small-decoder.int8.onnx is missing
+       fix: "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py
+[FAIL] Speech recognition model (tokens): /tmp/no_models/sherpa-onnx-whisper-small/small-tokens.txt is missing
+       fix: "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py
+
+== B. voice packages not installed (fresh virtualenv with core requirements only) ==
+[FAIL] Package numpy: cannot be imported by this Python: ModuleNotFoundError: No module named 'numpy'
+       fix: "/tmp/clean/.venv/bin/python" -m pip install -r requirements-voice.txt   (run it with the same Python that starts the server; a different virtual environment is the usual cause)
+[FAIL] Package sherpa-onnx: cannot be imported by this Python: ModuleNotFoundError: No module named 'sherpa_onnx'
+       fix: "/tmp/clean/.venv/bin/python" -m pip install -r requirements-voice.txt   (run it with the same Python that starts the server; a different virtual environment is the usual cause)
+[FAIL] Package piper-tts: cannot be imported by this Python: ModuleNotFoundError: No module named 'piper_tts'
+       fix: "/tmp/clean/.venv/bin/python" -m pip install -r requirements-voice.txt   (run it with the same Python that starts the server; a different virtual environment is the usual cause)
+[FAIL] Models folder: /tmp/clean/models does not exist
+       fix: "/tmp/clean/.venv/bin/python" scripts/download_models.py
+
+== C. VOICE_PROVIDER=none ==
+[FAIL] Voice setting: VOICE_PROVIDER=none
+       fix: Remove VOICE_PROVIDER=none from .env (or set VOICE_PROVIDER=auto) and restart the server.
+Local voice is NOT available: Voice setting: VOICE_PROVIDER=none
+Do this: Remove VOICE_PROVIDER=none from .env (or set VOICE_PROVIDER=auto) and restart the server.
+
+== D. model file present but damaged (interrupted download) ==
+[FAIL] Speech recognition model (encoder): turbo-encoder.int8.onnx: 2 MB (too small: the download was probably interrupted)
+       fix: "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py   (delete the folder /tmp/bad_models/sherpa-onnx-whisper-turbo first)
+Local voice is NOT available: Speech recognition model (encoder): turbo-encoder.int8.onnx: 2 MB (too small: the download was probably interrupted)
+Do this: "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py   (delete the folder /tmp/bad_models/sherpa-onnx-whisper-turbo first)
+Until it is fixed the page offers typed testing only, which is not a voice demo.
+
+== E. files large enough but the decoder is truncated: only the full check (model load) can catch it ==
+[FAIL] Load and run the models: RuntimeError: Load model from /tmp/bad_models/sherpa-onnx-whisper-turbo/turbo-decoder.int8.onnx failed:Protobuf parsing failed.
+       fix: Reinstall the voice packages ("/home/claude/marico-telecaller/.venv/bin/python" -m pip install -r requirements-voice.txt --force-reinstall). If it still fails, delete the models folder and run "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py
+Local voice is NOT available: Load and run the models: RuntimeError: Load model from /tmp/bad_models/sherpa-onnx-whisper-turbo/turbo-decoder.int8.onnx failed:Protobuf parsing failed.
+Do this: Reinstall the voice packages ("/home/claude/marico-telecaller/.venv/bin/python" -m pip install -r requirements-voice.txt --force-reinstall). If it still fails, delete the models folder and run "/home/claude/marico-telecaller/.venv/bin/python" scripts/download_models.py
+Until it is fixed the page offers typed testing only, which is not a voice demo.
+exit code: 0

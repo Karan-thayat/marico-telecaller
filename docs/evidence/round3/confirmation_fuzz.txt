@@ -1,0 +1,15 @@
+combinations: 4080 accepted as confirmation: 0
+
+measured recogniser outputs of spoken confirmations (earlier runs):
+   'हाँ, कन सर्म कर दीजिये।'                [hi] confirm    explicit, present, unconditional yes
+   'हाँ, कन थर्म कर दीजिये।'                [hi] confirm    explicit, present, unconditional yes
+   'हाँ, कन्फर्म कर दीजिए'                  [hi] confirm    explicit, present, unconditional yes
+   'Yes, please place the order.'           [en] confirm    explicit, present, unconditional yes
+   'होई order confirm करा'                  [mr] confirm    explicit, present, unconditional yes
+   'होए ओडर कंसर्म करा'                     [mr] confirm    explicit, present, unconditional yes
+   'होई, आडर कन सम्म करा'                   [mr] unclear    words that are not part of a plain yes: आडर, कन, सम्म
+   'होए और्डर कन सर्म करा'                  [mr] confirm    explicit, present, unconditional yes
+   'हो, गन्साल्म करा!'                      [mr] unclear    words that are not part of a plain yes: गन्साल्म
+   'होई और्डर कन्सर्म करा'                  [hi] unclear    no explicit yes
+   'हाँ'                                    [hi] confirm    explicit, present, unconditional yes
+   'हाँ जी'                                 [hi] confirm    explicit, present, unconditional yes

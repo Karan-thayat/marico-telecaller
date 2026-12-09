@@ -1,0 +1,571 @@
+{
+  "kind": "round-3 checks through the evaluator page in Chrome, typed turns (not a voice or human test)",
+  "passed": true,
+  "checks": {
+    "A. 'confirm tomorrow': no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. 'confirm tomorrow': page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. 'I will confirm tomorrow': no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. 'I will confirm tomorrow': page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. 'kal confirm karunga': no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. 'kal confirm karunga': page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. 'abhi nahi, kal confirm karna': no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. 'abhi nahi, kal confirm karna': page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. 'yes, but I need to check tomorrow': no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. 'yes, but I need to check tomorrow': page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. \"don't confirm yet\": no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. \"don't confirm yet\": page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. 'haan, lekin kal': no order, stock 26, no callback": {
+      "got": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "want": [
+        0,
+        26,
+        0,
+        true
+      ],
+      "ok": true
+    },
+    "A. 'haan, lekin kal': page shows no order": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "A. control, plain yes: exactly one order, stock 26 -> 16": {
+      "got": [
+        1,
+        16,
+        "order_placed"
+      ],
+      "want": [
+        1,
+        16,
+        "order_placed"
+      ],
+      "ok": true
+    },
+    "A. control, confirm now + delivery request: exactly one order, stock 26 -> 16": {
+      "got": [
+        1,
+        16,
+        "order_placed"
+      ],
+      "want": [
+        1,
+        16,
+        "order_placed"
+      ],
+      "ok": true
+    },
+    "A. delivery request: no date promised, request noted": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "B. 'Parachute 1 litre half a dozen' = 6": {
+      "got": {
+        "P003": 6
+      },
+      "want": {
+        "P003": 6
+      },
+      "ok": true
+    },
+    "B. 'Parachute 1 litre aadha darjan' = 6": {
+      "got": {
+        "P003": 6
+      },
+      "want": {
+        "P003": 6
+      },
+      "ok": true
+    },
+    "B. 'पैराशूट एक लीटर आधा दर्जन' = 6": {
+      "got": {
+        "P003": 6
+      },
+      "want": {
+        "P003": 6
+      },
+      "ok": true
+    },
+    "B. 'Parachute 1 litre a dozen' = 12": {
+      "got": {
+        "P003": 12
+      },
+      "want": {
+        "P003": 12
+      },
+      "ok": true
+    },
+    "B. 'Parachute 1 litre one and a half dozen' = 18": {
+      "got": {
+        "P003": 18
+      },
+      "want": {
+        "P003": 18
+      },
+      "ok": true
+    },
+    "B. 'Parachute 1 litre two dozen' = 24": {
+      "got": {
+        "P003": 24
+      },
+      "want": {
+        "P003": 24
+      },
+      "ok": true
+    },
+    "B. 'Parachute 1 litre six pieces, not a dozen' = 6": {
+      "got": {
+        "P003": 6
+      },
+      "want": {
+        "P003": 6
+      },
+      "ok": true
+    },
+    "B. correction at read-back: draft is 6, nothing saved yet": {
+      "got": [
+        {
+          "P003": 6
+        },
+        0
+      ],
+      "want": [
+        {
+          "P003": 6
+        },
+        0
+      ],
+      "ok": true
+    },
+    "B. correction at read-back: fresh read-back issued": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "B. saved order: P003 x 6, total 1968.00": {
+      "got": [
+        {
+          "P003": 6
+        },
+        "1968.00"
+      ],
+      "want": [
+        {
+          "P003": 6
+        },
+        "1968.00"
+      ],
+      "ok": true
+    },
+    "B. stock after order: D007/P003 136 -> 130": {
+      "got": 130,
+      "want": 130,
+      "ok": true
+    },
+    "C. blocked call is explained in plain words": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "C. warns that reset deletes records and points to export": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "C. override button starts the call": {
+      "got": 2,
+      "want": 2,
+      "ok": true
+    },
+    "C. do-not-call: blocked even with the override ticked, no override button": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "C. do-not-call: no call session was created": {
+      "got": false,
+      "want": false,
+      "ok": true
+    },
+    "D. reset dialog warns that records are deleted and says an export is taken first": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "D. downloaded export holds the calls, the order and its transcript": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "D. server archived the records before deleting them": {
+      "got": 1,
+      "want": 1,
+      "ok": true
+    },
+    "D. after reset: no orders, stock restored": {
+      "got": [
+        0,
+        136
+      ],
+      "want": [
+        0,
+        136
+      ],
+      "ok": true
+    },
+    "E. banner says voice is not available and that this is not a voice demo": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "E. banner gives the reason and the exact command": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "E. local speech option is disabled, typed mode is labelled as no voice": {
+      "got": [
+        true,
+        "text",
+        "Typed test mode (no voice)"
+      ],
+      "want": [
+        true,
+        "text",
+        "Typed test mode (no voice)"
+      ],
+      "ok": true
+    },
+    "E. header tag says NOT available": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "E. microphone label in typed mode says it is not voice": {
+      "got": "mic off — typed test mode (not voice)",
+      "want": "mic off — typed test mode (not voice)",
+      "ok": true
+    },
+    "E. microphone capture check works without the speech models": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "E. recognition check says NOT available with the reason, instead of pretending": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "E. full voice check lists failed steps with fixes": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "no page errors": {
+      "got": [],
+      "want": [],
+      "ok": true
+    }
+  },
+  "detail": {
+    "deferred": [
+      {
+        "typed": "confirm tomorrow",
+        "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      },
+      {
+        "typed": "I will confirm tomorrow",
+        "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      },
+      {
+        "typed": "kal confirm karunga",
+        "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      },
+      {
+        "typed": "abhi nahi, kal confirm karna",
+        "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      },
+      {
+        "typed": "yes, but I need to check tomorrow",
+        "agent_reply": "ऑर्डर अभी प्लेस नहीं किया है। क्या मैं यह ऑर्डर अभी प्लेस कर दूँ? कृपया हाँ या ना बताइए।",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      },
+      {
+        "typed": "don't confirm yet",
+        "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      },
+      {
+        "typed": "haan, lekin kal",
+        "agent_reply": "ऑर्डर अभी प्लेस नहीं किया है। क्या मैं यह ऑर्डर अभी प्लेस कर दूँ? कृपया हाँ या ना बताइए।",
+        "orders_saved": 0,
+        "stock_D007_P001": 26,
+        "callbacks_saved": 0,
+        "outcome": null,
+        "ui_order_panel": "No order. An order appears here only after the retailer confirms the c",
+        "ui_outcome_tag": "in progress"
+      }
+    ],
+    "quantities": [
+      {
+        "typed": "Parachute 1 litre half a dozen",
+        "draft": {
+          "P003": 6
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 6 328.00 1968.00",
+        "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?"
+      },
+      {
+        "typed": "Parachute 1 litre aadha darjan",
+        "draft": {
+          "P003": 6
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 6 328.00 1968.00",
+        "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?"
+      },
+      {
+        "typed": "पैराशूट एक लीटर आधा दर्जन",
+        "draft": {
+          "P003": 6
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 6 328.00 1968.00",
+        "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?"
+      },
+      {
+        "typed": "Parachute 1 litre a dozen",
+        "draft": {
+          "P003": 12
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 12 328.00 3936.00",
+        "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 12 पीस। और कुछ?"
+      },
+      {
+        "typed": "Parachute 1 litre one and a half dozen",
+        "draft": {
+          "P003": 18
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 18 328.00 5904.00",
+        "agent_reply": "Sure, I'll continue in English. Done — 18 pieces of Parachute Coconut Oil 1 litre. Anything else?"
+      },
+      {
+        "typed": "Parachute 1 litre two dozen",
+        "draft": {
+          "P003": 24
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 24 328.00 7872.00",
+        "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 24 पीस। और कुछ?"
+      },
+      {
+        "typed": "Parachute 1 litre six pieces, not a dozen",
+        "draft": {
+          "P003": 6
+        },
+        "draft_table": "P003 Parachute Coconut Oil · 1 litre (piece) 6 328.00 1968.00",
+        "agent_reply": "Sure, I'll continue in English. Done — 6 pieces of Parachute Coconut Oil 1 litre. Anything else?"
+      }
+    ],
+    "delivery_reply": "डिलीवरी की तारीख मैं पक्की नहीं कर सकती; आपका अनुरोध डिस्ट्रीब्यूटर टीम के लिए नोट कर लिया है। धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!",
+    "half_dozen_order": {
+      "schema_version": "1.0",
+      "order_id": "ORD-20261120-187A9ED0",
+      "session_id": "CALL-E582793E91E2",
+      "idempotency_key": "CALL-E582793E91E2:v2:a3443b1176a14f62",
+      "retailer_id": "R064",
+      "retailer": {
+        "name": "Mahalaxmi Agency",
+        "city": "Indore",
+        "state": "Madhya Pradesh"
+      },
+      "distributor_id": "D007",
+      "confirmation_status": "confirmed",
+      "confirmed_at": "2026-11-20T11:00:00+05:30",
+      "confirmation": {
+        "method": "explicit_voice_yes_after_full_readback",
+        "basket_version": 2,
+        "readback_hash": "a3443b1176a14f62b7d822540c7a0c3989a3f3a9ae2f1c04d0a9a216c382a013",
+        "retailer_utterance": "haan"
+      },
+      "currency": "INR",
+      "total_value": "1968.00",
+      "total_value_paise": 196800,
+      "price_basis": "Distributor_Billing_Price_INR",
+      "lines": [
+        {
+          "line_no": 1,
+          "sku_id": "P003",
+          "product_name": "Parachute Coconut Oil",
+          "pack_size": "1 litre",
+          "selling_unit": "piece",
+          "quantity": 6,
+          "unit_billing_price": "328.00",
+          "line_value": "1968.00"
+        }
+      ],
+      "stock_reservation": [
+        {
+          "sku_id": "P003",
+          "stock_before": 136,
+          "stock_after": 130
+        }
+      ],
+      "source": {
+        "channel": "ai_telecalling_prototype",
+        "simulated_call": true,
+        "synthetic_data": true
+      }
+    },
+    "blocked_message": "Call not started: retry_gap — last attempt at 11:00; minimum gap is 2 h. Next attempt allowed from 13:00 (demo clock).\nThis retailer was already called at 11:00 (demo clock). To protect retailers from repeated calls, another attempt is allowed only 2 hours later, from 13:00. For testing you can tick 'demo override' and start the call: it skips this timing rule for one call, is recorded in the decision trail, and never skips do-not-call, opt-out or the global calling hours. You can also move the demo clock forward.\nStart this call with the demo override Timing rules only. Do-not-call and opt-out are never overridden.\n“Reset demo state” also clears call history, but it deletes this demo's records; use “Export evidence” first.",
+    "dnc_message": "Call not started: do_not_call — Do_Not_Call_Flag = Yes in Retailer_Preferences.\nThis retailer is on the do-not-call list or asked not to be called. The demo override does not apply to this rule.\nThis block cannot be overridden.\n“Reset demo state” also clears call history, but it deletes this demo's records; use “Export evidence” first.",
+    "voice_banner": "Local voice is not available on this server, so this page is in typed test mode. This is not a voice demo.\nReason: Models folder: /tmp/nomodels_dir/models does not exist\nFix, in a terminal in the project folder:\n\"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\nthen restart the server and reload this page.\nServer Python: /home/claude/marico-telecaller/.venv/bin/python · models folder: /tmp/nomodels_dir/models. Full step-by-step check: python scripts/voice_doctor.py or “Full voice check” in panel 4.",
+    "mic_check_without_voice": "Microphone: capture works · permission granted · device “MediaStreamAudioDestinationNode” · peak level 0.322 (speech detected)",
+    "diagnostics_list": "✓ Voice setting: VOICE_PROVIDER=auto\n✓ Python running this server: 3.13.18 at /home/claude/marico-telecaller/.venv/bin/python\n✓ Package numpy: version 2.5.3\n✓ Package sherpa-onnx: version 2.0.3\n✓ Package piper-tts: version installed\n✗ Models folder: /tmp/nomodels_dir/models does not exist\nfix: \"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\n✗ Speech recognition model (encoder): no speech recognition model has been downloaded: neither /tmp/nomodels_dir/models/sherpa-onnx-whisper-turbo (fetched by the command below) nor /tmp/nomodels_dir/models/sherpa-onnx-whisper-small exists\nfix: \"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\n✗ Speech recognition model (decoder): no speech recognition model has been downloaded: neither /tmp/nomodels_dir/models/sherpa-onnx-whisper-turbo (fetched by the command below) nor /tmp/nomodels_dir/models/sherpa-onnx-whisper-small exists\nfix: \"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\n✗ Speech recognition model (tokens): no speech recognition model has been downloaded: neither /tmp/nomodels_dir/models/sherpa-onnx-whisper-turbo (fetched by the command below) nor /tmp/nomodels_dir/models/sherpa-onnx-whisper-small exists\nfix: \"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\n✗ Assistant voice (hi): /tmp/nomodels_dir/models/vits-piper-hi_IN-priyamvada-medium/hi_IN-priyamvada-medium.onnx is missing\nfix: \"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\n✗ Assistant voice (en): /tmp/nomodels_dir/models/vits-piper-en_GB-alba-medium/en_GB-alba-medium.onnx is missing\nfix: \"/home/claude/marico-telecaller/.venv/bin/python\" scripts/download_models.py\nServer voice is NOT available: Models folder: /tmp/nomodels_dir/models does not exist"
+  }
+}

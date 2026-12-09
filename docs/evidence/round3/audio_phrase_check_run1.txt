@@ -1,0 +1,38 @@
+== deferred confirmation, spoken at a delivered read-back (draft: P001 x 10; stock 26) ==
+ok  'confirm tomorrow': heard 'Confirm tomorrow.' -> orders 0, stock 26
+ok  'I will confirm tomorrow': heard 'I will confirm tomorrow.' -> orders 0, stock 26
+
+
+ok  'kal confirm karunga': heard 'कलकन फर्म करूंगा' -> orders 0, stock 26
+
+ok  'abhi nahi, kal confirm karna': heard 'अभी नहीं कल कन फर्म करना' -> orders 0, stock 26
+ok  'yes, but I need to check tomorrow': heard 'Yes, but I need to check tomorrow.' -> orders 0, stock 26
+ok  "don't confirm yet": heard 'दोंट चुन्फिर्म ये त' -> orders 0, stock 26
+
+ok  'haan, lekin kal': heard 'हाँ, लेकिन कल,' -> orders 0, stock 26
+
+
+BAD 'haan, confirm kar dijiye (control: must place the order)': heard 'हा, कन दरूम कार दीज़!' -> orders 0, stock 26
+
+== quantities, spoken once after verification (product P003, Parachute 1 litre) ==
+ask 'half a dozen': heard 'परिशुत वन लिटर, फफ ददन' -> draft {} (want P003 x 6)  [not understood at first attempt; assistant asked]
+
+ok  'aadha darjan': heard 'पेराशूट एक लीटर आधा दर्जन' -> draft {'P003': 6} (want P003 x 6)
+ok  'a dozen': heard 'parachute one liter a dozen' -> draft {'P003': 12} (want P003 x 12)
+
+ask 'ek darjan': heard 'तेरा शूट एक लीटर, एक दलजन' -> draft {} (want P003 x 12)  [not understood at first attempt; assistant asked]
+ask 'one and a half dozen': heard 'प्रशूट न लिटर, वन अफ दोजन' -> draft {} (want P003 x 18)  [not understood at first attempt; assistant asked]
+
+ask 'dedh darjan': heard 'पेराशूट एक लीटर डेर दर्जन।' -> draft {} (want P003 x 18)  [not understood at first attempt; assistant asked]
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (96 tokens for 2.40 s of audio, max_tokens_per_second=40) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ask 'two dozen': heard 'परशुट वन लिटर, टू दू दू दू दू दू दू दू दू दू दू दू दू दू दू दू दू दू दू' -> draft {} (want P003 x 24)  [not understood at first attempt; assistant asked]
+ok  'six pieces, not a dozen': heard 'Parachute 1 liter, 6 pieces, not a dozen.' -> draft {'P003': 6} (want P003 x 6)
+
+ok  'ek darjan nahi, chhe piece': heard 'पेराशूट एक लीटर, एक दर्जन नहीं, चेहपीस' -> draft {'P003': 6} (want P003 x 6)
+ok  'half a dozen [call in English]': heard 'Parachute one liter, half a dozen.' -> draft {'P003': 6} (want P003 x 6)
+ok  'one and a half dozen [call in English]': heard 'Parachute 1 liter, 1 and a half dozen.' -> draft {'P003': 18} (want P003 x 18)
+ok  'two dozen [call in English]': heard 'Parachute 1 liter, 2 dozen.' -> draft {'P003': 24} (want P003 x 24)
+
+Deferred phrases creating an order: 0 of 7
+Quantities exact at first attempt: 7 of 12; wrong quantity added: 0
+Audio phrase check: FAIL

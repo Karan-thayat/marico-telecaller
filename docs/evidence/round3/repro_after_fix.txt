@@ -1,0 +1,44 @@
+== 1. deferred confirmation: delivered read-back of P001 x 10 (R064), then the phrase ==
+'confirm tomorrow'                            strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'I will confirm tomorrow'                     strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'kal confirm karunga'                         strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'abhi nahi, kal confirm karna'                strength=negative orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'yes, but I need to check tomorrow'           strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ऑर्डर अभी प्लेस नहीं किया है। क्या मैं यह ऑर्डर अभी प्लेस कर दूँ? कृपया हाँ या ना बताइए।
+"don't confirm yet"                           strength=negative orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'haan, lekin kal'                             strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ऑर्डर अभी प्लेस नहीं किया है। क्या मैं यह ऑर्डर अभी प्लेस कर दूँ? कृपया हाँ या ना बताइए।
+'कल कन्फर्म करूँगा'                           strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'confirm kal karenge'                         strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'yes confirm tomorrow'                        strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'ok confirm it tomorrow'                      strength=weak     orders=0 stock 26->26 outcome=None callbacks=0
+      agent: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+'confirm now, delivery tomorrow'              strength=strong   orders=1 stock 26->16 outcome=order_placed callbacks=0
+      agent: डिलीवरी की तारीख मैं पक्की नहीं कर सकती; आपका अनुरोध डिस्ट्रीब्यूटर टीम के लिए नोट कर लिया है। धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस
+'haan confirm kar do, kal bhej dena'          strength=strong   orders=1 stock 26->16 outcome=order_placed callbacks=0
+      agent: डिलीवरी की तारीख मैं पक्की नहीं कर सकती; आपका अनुरोध डिस्ट्रीब्यूटर टीम के लिए नोट कर लिया है। धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस
+'yes'                                         strength=strong   orders=1 stock 26->16 outcome=order_placed callbacks=0
+      agent: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!
+
+== 2. quantity: one utterance after verification, product P003 (stock 136) ==
+OK  'Parachute 1 litre half a dozen'                     want   6 got 6     pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?
+OK  'Parachute 1 litre aadha darjan'                     want   6 got 6     pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?
+OK  'पैराशूट एक लीटर आधा दर्जन'                          want   6 got 6     pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?
+OK  'Parachute 1 litre a dozen'                          want  12 got 12    pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 12 पीस। और कुछ?
+OK  'Parachute 1 litre one and a half dozen'             want  18 got 18    pending=anything_else  agent: Sure, I'll continue in English. Done — 18 pieces of Parachute Coconut Oil 1 litre. Anythin
+OK  'Parachute 1 litre two dozen'                        want  24 got 24    pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 24 पीस। और कुछ?
+OK  'Parachute 1 litre six pieces, not a dozen'          want   6 got 6     pending=anything_else  agent: Sure, I'll continue in English. Done — 6 pieces of Parachute Coconut Oil 1 litre. Anything
+OK  'Parachute 1 litre dedh darjan'                      want  18 got 18    pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 18 पीस। और कुछ?
+OK  'Parachute 1 litre ek darjan'                        want  12 got 12    pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 12 पीस। और कुछ?
+OK  'Parachute 1 litre do darjan'                        want  24 got 24    pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 24 पीस। और कुछ?
+OK  'half a dozen Parachute 1 litre'                     want   6 got 6     pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?
+OK  'Parachute 1 litre ke aadha darjan piece de do'      want   6 got 6     pending=anything_else  agent: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?
+correction: after 'one dozen' basket {'P003': 12} -> after 'no, make it half a dozen' {'P003': 6} (want P003: 6)  agent: Sure, I'll continue in English. Updated — Parachute Coconut Oil 1 litre is now 6 pieces. A

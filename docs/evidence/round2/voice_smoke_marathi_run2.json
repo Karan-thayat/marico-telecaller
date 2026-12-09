@@ -1,0 +1,221 @@
+{
+  "kind": "synthetic-speaker voice smoke through the browser audio path (not a human microphone test)",
+  "results": [
+    {
+      "scenario": "marathi_mr",
+      "title": "Marathi call end to end (Hindi voices reading Marathi on both sides)",
+      "retailer": "R028",
+      "passed": true,
+      "turns": [
+        {
+          "state": "verify",
+          "said_lang": "mr",
+          "said": "हो हो, बोला",
+          "audio_s": 1.4,
+          "heard": "कोहो, बोला.",
+          "heard_lang": "mr",
+          "stt_s": 2.89,
+          "turn_s": 5.2,
+          "agent": "तुमच्या दुकानात सध्या Marico चा कोणता माल कमी आहे?",
+          "agent_lang": "mr",
+          "flags": []
+        },
+        {
+          "state": "discovery",
+          "said_lang": "mr",
+          "said": "सफोला गोल्ड एक लिटरचे पाच पॅक द्या",
+          "audio_s": 3.1,
+          "heard": "सफोला गोल्ड एक लिटर छे पाच पैक दिया",
+          "heard_lang": "mr",
+          "stt_s": 5.1,
+          "turn_s": 9.2,
+          "agent": "ठीक आहे, सफोला गोल्ड 1 लिटर — 5 पॅक. आणखी काही?",
+          "agent_lang": "mr",
+          "flags": []
+        },
+        {
+          "state": "anything_else",
+          "said_lang": "mr",
+          "said": "नाही नको",
+          "audio_s": 1.2,
+          "heard": "नाही नको",
+          "heard_lang": "mr",
+          "stt_s": 2.59,
+          "turn_s": 4.7,
+          "agent": "एक सूचना: सफोला एक्टिव 1 लिटर तुम्ही नियमित घेता आणि मागची ऑर्डर 38 दिवसांपूर्वी होती. 5 पॅक जोडू का?",
+          "agent_lang": "mr",
+          "flags": []
+        },
+        {
+          "state": "cross_sell",
+          "said_lang": "mr",
+          "said": "नाही नको",
+          "audio_s": 1.2,
+          "heard": "nahi nako",
+          "heard_lang": "mr",
+          "stt_s": 2.58,
+          "turn_s": 4.7,
+          "agent": "काही हरकत नाही. तुमची ऑर्डर पुन्हा सांगते: सफोला गोल्ड 1 लिटर — 5 पॅक. एकूण 840 रुपये. हीच ऑर्डर प्लेस करू का?",
+          "agent_lang": "mr",
+          "flags": []
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "mr",
+          "said": "होय, ऑर्डर कन्फर्म करा",
+          "audio_s": 2.3,
+          "heard": "होए order confirm करा",
+          "heard_lang": "mr",
+          "stt_s": 3.1,
+          "turn_s": 6.4,
+          "agent": "धन्यवाद! तुमची ऑर्डर नोंदवली आहे, एकूण 840 रुपये. नमस्कार!",
+          "agent_lang": "mr",
+          "flags": []
+        }
+      ],
+      "checks": {
+        "outcome": {
+          "got": "order_placed",
+          "want": "order_placed",
+          "ok": true
+        },
+        "orders": {
+          "got": 1,
+          "want": 1,
+          "ok": true
+        },
+        "total": {
+          "got": "840.00",
+          "want": "840.00",
+          "ok": true
+        },
+        "lines": {
+          "got": {
+            "P006": 5
+          },
+          "want": {
+            "P006": 5
+          },
+          "ok": true
+        },
+        "confirmation_status": {
+          "got": "confirmed",
+          "want": "confirmed",
+          "ok": true
+        },
+        "stock D003/P006": {
+          "got": 162,
+          "want": 162,
+          "ok": true
+        },
+        "final language": {
+          "got": "mr",
+          "want": "mr",
+          "ok": true
+        },
+        "agent audio clips played in browser": {
+          "got": true,
+          "want": true,
+          "ok": true
+        }
+      },
+      "agent_audio": [
+        {
+          "status": "completed",
+          "utterance": 1,
+          "played_ms": 8916,
+          "duration_ms": 8916
+        },
+        {
+          "status": "completed",
+          "utterance": 3,
+          "played_ms": 4342,
+          "duration_ms": 4342
+        },
+        {
+          "status": "completed",
+          "utterance": 5,
+          "played_ms": 4609,
+          "duration_ms": 4609
+        },
+        {
+          "status": "completed",
+          "utterance": 7,
+          "played_ms": 9462,
+          "duration_ms": 9462
+        },
+        {
+          "status": "completed",
+          "utterance": 9,
+          "played_ms": 10414,
+          "duration_ms": 10414
+        }
+      ],
+      "decision_trail": [
+        "call_started",
+        "retailer_verified",
+        "stock_checked",
+        "item_added",
+        "cross_sell_offered",
+        "cross_sell_declined",
+        "readback_issued",
+        "readback_delivered",
+        "awaiting_confirmation",
+        "confirmation_accepted",
+        "order_saved",
+        "call_ended"
+      ],
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-45EE228D",
+        "session_id": "CALL-2923A8B79973",
+        "idempotency_key": "CALL-2923A8B79973:v1:6140ceeeaa8a93c7",
+        "retailer_id": "R028",
+        "retailer": {
+          "name": "A1 Stores",
+          "city": "Pune",
+          "state": "Maharashtra"
+        },
+        "distributor_id": "D003",
+        "confirmation_status": "confirmed",
+        "confirmed_at": "2026-11-20T11:00:00+05:30",
+        "confirmation": {
+          "method": "explicit_voice_yes_after_full_readback",
+          "basket_version": 1,
+          "readback_hash": "6140ceeeaa8a93c7eafd7b882db279376d729f4fc5e890f0a34529feb1c20119",
+          "retailer_utterance": "होए order confirm करा"
+        },
+        "currency": "INR",
+        "total_value": "840.00",
+        "total_value_paise": 84000,
+        "price_basis": "Distributor_Billing_Price_INR",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P006",
+            "product_name": "Saffola Gold",
+            "pack_size": "1 litre",
+            "selling_unit": "1-litre pack",
+            "quantity": 5,
+            "unit_billing_price": "168.00",
+            "line_value": "840.00"
+          }
+        ],
+        "stock_reservation": [
+          {
+            "sku_id": "P006",
+            "stock_before": 167,
+            "stock_after": 162
+          }
+        ],
+        "source": {
+          "channel": "ai_telecalling_prototype",
+          "simulated_call": true,
+          "synthetic_data": true
+        }
+      },
+      "tasks": {},
+      "page_errors": []
+    }
+  ]
+}

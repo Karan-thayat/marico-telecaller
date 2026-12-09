@@ -1,0 +1,1235 @@
+{
+  "kind": "synthetic-speaker voice smoke through the browser audio path (not a human microphone test)",
+  "results": [
+    {
+      "scenario": "happy_hi",
+      "title": "Spoken Hindi happy path (Fixture 1)",
+      "retailer": "R064",
+      "passed": true,
+      "repeats": 0,
+      "final_outcome": "order_placed",
+      "turns": [
+        {
+          "state": "verify",
+          "said_lang": "hi",
+          "said": "हाँ जी, बोलिए",
+          "audio_s": 1.7,
+          "heard": "हाजी बोलिये।",
+          "heard_lang": "hi",
+          "stt_s": 6.33,
+          "turn_s": 9.2,
+          "agent": "आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "discovery",
+          "said_lang": "hi",
+          "said": "पैराशूट का स्टॉक कम है",
+          "audio_s": 2.1,
+          "heard": "पेराशूट का स्टॉट कम है।",
+          "heard_lang": "hi",
+          "stt_s": 2.37,
+          "turn_s": 5.5,
+          "agent": "पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "suggest_qty",
+          "said_lang": "hi",
+          "said": "दस पीस कर दीजिए",
+          "audio_s": 1.8,
+          "heard": "10 पीस कर दीजिए",
+          "heard_lang": "hi",
+          "stt_s": 2.08,
+          "turn_s": 4.9,
+          "agent": "ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "anything_else",
+          "said_lang": "hi",
+          "said": "बस इतना ही",
+          "audio_s": 1.4,
+          "heard": "बस इतना ही।",
+          "heard_lang": "hi",
+          "stt_s": 2,
+          "turn_s": 4.4,
+          "agent": "एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "cross_sell",
+          "said_lang": "hi",
+          "said": "हाँ, दस लीटर भेज देना",
+          "audio_s": 2.6,
+          "heard": "हाँ, 10 लीटर भेज देना",
+          "heard_lang": "hi",
+          "stt_s": 2.37,
+          "turn_s": 6.1,
+          "agent": "सफोला गोल्ड का 1 लीटर या 5 लीटर — कौन सा पैक चाहिए?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "volume_pack",
+          "said_lang": "hi",
+          "said": "एक लीटर वाला",
+          "audio_s": 1.6,
+          "heard": "एक लीटर वाला.",
+          "heard_lang": "hi",
+          "stt_s": 2.3,
+          "turn_s": 5.0,
+          "agent": "तो सफोला गोल्ड 1 लीटर के 10 पैक — सही है?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "confirm_count",
+          "said_lang": "hi",
+          "said": "जी हाँ, सही है",
+          "audio_s": 2.1,
+          "heard": "जी हाँ, सही है.",
+          "heard_lang": "hi",
+          "stt_s": 2.12,
+          "turn_s": 5.2,
+          "agent": "ठीक है, सफोला गोल्ड 1 लीटर — 10 पैक। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस; सफोला गोल्ड 1 लीटर — 10 पैक। कुल 3440 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "hi",
+          "said": "हाँ, कन्फर्म कर दीजिए",
+          "audio_s": 2.2,
+          "heard": "हाँ, कन सर्म कर दीजिये",
+          "heard_lang": "hi",
+          "stt_s": 2.39,
+          "turn_s": 5.8,
+          "agent": "धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 3440 रुपये। नमस्ते!",
+          "agent_lang": "hi",
+          "flags": []
+        }
+      ],
+      "checks": {
+        "outcome": {
+          "got": "order_placed",
+          "want": "order_placed",
+          "ok": true
+        },
+        "orders": {
+          "got": 1,
+          "want": 1,
+          "ok": true
+        },
+        "total": {
+          "got": "3440.00",
+          "want": "3440.00",
+          "ok": true
+        },
+        "lines": {
+          "got": {
+            "P001": 10,
+            "P006": 10
+          },
+          "want": {
+            "P001": 10,
+            "P006": 10
+          },
+          "ok": true
+        },
+        "confirmation_status": {
+          "got": "confirmed",
+          "want": "confirmed",
+          "ok": true
+        },
+        "stock D007/P001": {
+          "got": 16,
+          "want": 16,
+          "ok": true
+        },
+        "stock D007/P006": {
+          "got": 9,
+          "want": 9,
+          "ok": true
+        },
+        "agent audio clips played in browser": {
+          "got": true,
+          "want": true,
+          "ok": true
+        }
+      },
+      "agent_audio": [
+        {
+          "status": "completed",
+          "utterance": 1,
+          "played_ms": 9079,
+          "duration_ms": 9079
+        },
+        {
+          "status": "completed",
+          "utterance": 3,
+          "played_ms": 4505,
+          "duration_ms": 4505
+        },
+        {
+          "status": "completed",
+          "utterance": 5,
+          "played_ms": 11389,
+          "duration_ms": 11389
+        },
+        {
+          "status": "completed",
+          "utterance": 7,
+          "played_ms": 5584,
+          "duration_ms": 5584
+        },
+        {
+          "status": "completed",
+          "utterance": 9,
+          "played_ms": 9265,
+          "duration_ms": 9265
+        },
+        {
+          "status": "completed",
+          "utterance": 11,
+          "played_ms": 5039,
+          "duration_ms": 5039
+        },
+        {
+          "status": "completed",
+          "utterance": 13,
+          "played_ms": 3866,
+          "duration_ms": 3866
+        },
+        {
+          "status": "completed",
+          "utterance": 15,
+          "played_ms": 17949,
+          "duration_ms": 17949
+        }
+      ],
+      "decision_trail": [
+        "call_started",
+        "retailer_verified",
+        "recommendation_made",
+        "stock_checked",
+        "item_added",
+        "cross_sell_offered",
+        "stock_checked",
+        "item_added",
+        "readback_issued",
+        "readback_delivered",
+        "awaiting_confirmation",
+        "confirmation_accepted",
+        "order_saved",
+        "call_ended"
+      ],
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-89D65233",
+        "session_id": "CALL-75D1BB574301",
+        "idempotency_key": "CALL-75D1BB574301:v2:3548510c3e2d5718",
+        "retailer_id": "R064",
+        "retailer": {
+          "name": "Mahalaxmi Agency",
+          "city": "Indore",
+          "state": "Madhya Pradesh"
+        },
+        "distributor_id": "D007",
+        "confirmation_status": "confirmed",
+        "confirmed_at": "2026-11-20T11:00:00+05:30",
+        "confirmation": {
+          "method": "explicit_voice_yes_after_full_readback",
+          "basket_version": 2,
+          "readback_hash": "3548510c3e2d5718b4a94304e0451bdbaa6f4c53f823da0333986dd6a3306690",
+          "retailer_utterance": "हाँ, कन सर्म कर दीजिये"
+        },
+        "currency": "INR",
+        "total_value": "3440.00",
+        "total_value_paise": 344000,
+        "price_basis": "Distributor_Billing_Price_INR",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity": 10,
+            "unit_billing_price": "176.00",
+            "line_value": "1760.00"
+          },
+          {
+            "line_no": 2,
+            "sku_id": "P006",
+            "product_name": "Saffola Gold",
+            "pack_size": "1 litre",
+            "selling_unit": "1-litre pack",
+            "quantity": 10,
+            "unit_billing_price": "168.00",
+            "line_value": "1680.00"
+          }
+        ],
+        "stock_reservation": [
+          {
+            "sku_id": "P001",
+            "stock_before": 26,
+            "stock_after": 16
+          },
+          {
+            "sku_id": "P006",
+            "stock_before": 19,
+            "stock_after": 9
+          }
+        ],
+        "source": {
+          "channel": "ai_telecalling_prototype",
+          "simulated_call": true,
+          "synthetic_data": true
+        }
+      },
+      "tasks": {},
+      "page_errors": []
+    },
+    {
+      "scenario": "defer_confirm_hi",
+      "title": "Spoken 'kal confirm karunga' at the read-back: no order, no stock change, no callback without consent",
+      "retailer": "R064",
+      "passed": true,
+      "repeats": 0,
+      "final_outcome": "disconnected",
+      "turns": [
+        {
+          "state": "verify",
+          "said_lang": "hi",
+          "said": "हाँ जी, बोलिए",
+          "audio_s": 1.8,
+          "heard": "हाजी, बोलिये",
+          "heard_lang": "hi",
+          "stt_s": 2.22,
+          "turn_s": 4.9,
+          "agent": "आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "discovery",
+          "said_lang": "hi",
+          "said": "पैराशूट का स्टॉक कम है",
+          "audio_s": 2.0,
+          "heard": "पेराशूट का स्टॉप कम है।",
+          "heard_lang": "hi",
+          "stt_s": 2.96,
+          "turn_s": 6.0,
+          "agent": "पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "suggest_qty",
+          "said_lang": "hi",
+          "said": "दस पीस कर दीजिए",
+          "audio_s": 1.8,
+          "heard": "10 पीस कर दिजिये",
+          "heard_lang": "hi",
+          "stt_s": 1.98,
+          "turn_s": 4.8,
+          "agent": "ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "anything_else",
+          "said_lang": "hi",
+          "said": "बस इतना ही",
+          "audio_s": 1.4,
+          "heard": "बस इतना ही।",
+          "heard_lang": "hi",
+          "stt_s": 2.05,
+          "turn_s": 4.6,
+          "agent": "एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "cross_sell",
+          "said_lang": "hi",
+          "said": "नहीं, रहने दीजिए",
+          "audio_s": 2.1,
+          "heard": "नहीं, रहने दीजिये।",
+          "heard_lang": "hi",
+          "stt_s": 2.44,
+          "turn_s": 5.6,
+          "agent": "कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "(test step)",
+          "said": "retailer defers instead of confirming",
+          "said_lang": "",
+          "heard": "",
+          "agent": ""
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "hi",
+          "said": "कल कन्फर्म करूँगा",
+          "audio_s": 1.8,
+          "heard": "कलकान फर्मकारुंगा",
+          "heard_lang": "hi",
+          "stt_s": 4.51,
+          "turn_s": 7.3,
+          "agent": "कृपया हाँ या ना में बताइए — क्या मैं यह ऑर्डर प्लेस कर दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "(test step)",
+          "said": "retailer declines the callback offer / gives no confirmation",
+          "said_lang": "",
+          "heard": "",
+          "agent": ""
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "hi",
+          "said": "नहीं, रहने दीजिए",
+          "audio_s": 2.0,
+          "heard": "नहीं, रहने दीजिये।",
+          "heard_lang": "hi",
+          "stt_s": 2.49,
+          "turn_s": 5.5,
+          "agent": "ठीक है, ऑर्डर प्लेस नहीं किया। क्या बदलना है?",
+          "agent_lang": "hi",
+          "flags": []
+        }
+      ],
+      "checks": {
+        "orders": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "callbacks": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "stock D007/P001": {
+          "got": 26,
+          "want": 26,
+          "ok": true
+        },
+        "read-back had been delivered in full before the deferral": {
+          "got": true,
+          "want": true,
+          "ok": true
+        },
+        "no order right after the deferral": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "no callback scheduled without consent": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "reply does not announce an order": {
+          "got": false,
+          "want": false,
+          "ok": true
+        },
+        "call did not end as an order": {
+          "got": true,
+          "want": true,
+          "ok": true
+        },
+        "no order lines saved": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "agent audio clips played in browser": {
+          "got": true,
+          "want": true,
+          "ok": true
+        }
+      },
+      "agent_audio": [
+        {
+          "status": "completed",
+          "utterance": 1,
+          "played_ms": 9079,
+          "duration_ms": 9079
+        },
+        {
+          "status": "completed",
+          "utterance": 3,
+          "played_ms": 4505,
+          "duration_ms": 4505
+        },
+        {
+          "status": "completed",
+          "utterance": 5,
+          "played_ms": 11389,
+          "duration_ms": 11389
+        },
+        {
+          "status": "completed",
+          "utterance": 7,
+          "played_ms": 5584,
+          "duration_ms": 5584
+        },
+        {
+          "status": "completed",
+          "utterance": 9,
+          "played_ms": 9265,
+          "duration_ms": 9265
+        },
+        {
+          "status": "completed",
+          "utterance": 11,
+          "played_ms": 12341,
+          "duration_ms": 12341
+        },
+        {
+          "status": "completed",
+          "utterance": 13,
+          "played_ms": 4226,
+          "duration_ms": 4226
+        },
+        {
+          "status": "completed",
+          "utterance": 15,
+          "played_ms": 3518,
+          "duration_ms": 3518
+        }
+      ],
+      "decision_trail": [
+        "call_started",
+        "retailer_verified",
+        "recommendation_made",
+        "stock_checked",
+        "item_added",
+        "cross_sell_offered",
+        "cross_sell_declined",
+        "readback_issued",
+        "readback_delivered",
+        "awaiting_confirmation",
+        "confirmation_rejected",
+        "readback_invalidated",
+        "call_ended"
+      ],
+      "order": null,
+      "tasks": {},
+      "page_errors": []
+    },
+    {
+      "scenario": "defer_confirm_en",
+      "title": "Spoken 'I will confirm tomorrow' at the read-back: no order, no stock change, no callback without consent",
+      "retailer": "R064",
+      "passed": true,
+      "repeats": 0,
+      "final_outcome": "confirmation_deferred",
+      "turns": [
+        {
+          "state": "verify",
+          "said_lang": "hi",
+          "said": "हाँ जी, बोलिए",
+          "audio_s": 1.7,
+          "heard": "हाजी बोलिये",
+          "heard_lang": "hi",
+          "stt_s": 1.95,
+          "turn_s": 4.6,
+          "agent": "आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "discovery",
+          "said_lang": "hi",
+          "said": "पैराशूट का स्टॉक कम है",
+          "audio_s": 2.0,
+          "heard": "पेराशूट का स्टॉप कम है।",
+          "heard_lang": "hi",
+          "stt_s": 2.94,
+          "turn_s": 5.9,
+          "agent": "पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "suggest_qty",
+          "said_lang": "hi",
+          "said": "दस पीस कर दीजिए",
+          "audio_s": 1.9,
+          "heard": "10 पीस कर डीजिये",
+          "heard_lang": "hi",
+          "stt_s": 2.35,
+          "turn_s": 5.2,
+          "agent": "ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "anything_else",
+          "said_lang": "hi",
+          "said": "बस इतना ही",
+          "audio_s": 1.4,
+          "heard": "बस इतना ही।",
+          "heard_lang": "hi",
+          "stt_s": 2.02,
+          "turn_s": 4.4,
+          "agent": "एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "cross_sell",
+          "said_lang": "hi",
+          "said": "नहीं, रहने दीजिए",
+          "audio_s": 2.1,
+          "heard": "नहीं, रहने दीजिये।",
+          "heard_lang": "hi",
+          "stt_s": 2.62,
+          "turn_s": 5.7,
+          "agent": "कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "(test step)",
+          "said": "retailer defers instead of confirming",
+          "said_lang": "",
+          "heard": "",
+          "agent": ""
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "en",
+          "said": "I will confirm tomorrow.",
+          "audio_s": 1.7,
+          "heard": "I will confirm tomorrow.",
+          "heard_lang": "en",
+          "stt_s": 2.09,
+          "turn_s": 5.0,
+          "agent": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "(test step)",
+          "said": "retailer declines the callback offer / gives no confirmation",
+          "said_lang": "",
+          "heard": "",
+          "agent": ""
+        },
+        {
+          "state": "decline_callback",
+          "said_lang": "hi",
+          "said": "नहीं, रहने दीजिए",
+          "audio_s": 2.1,
+          "heard": "नहीं, रहने दीजिये।",
+          "heard_lang": "hi",
+          "stt_s": 2.61,
+          "turn_s": 5.6,
+          "agent": "ठीक है। ऑर्डर प्लेस नहीं किया गया है। धन्यवाद, नमस्ते!",
+          "agent_lang": "hi",
+          "flags": []
+        }
+      ],
+      "checks": {
+        "orders": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "callbacks": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "stock D007/P001": {
+          "got": 26,
+          "want": 26,
+          "ok": true
+        },
+        "read-back had been delivered in full before the deferral": {
+          "got": true,
+          "want": true,
+          "ok": true
+        },
+        "no order right after the deferral": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "no callback scheduled without consent": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "reply does not announce an order": {
+          "got": false,
+          "want": false,
+          "ok": true
+        },
+        "call did not end as an order": {
+          "got": true,
+          "want": true,
+          "ok": true
+        },
+        "no order lines saved": {
+          "got": 0,
+          "want": 0,
+          "ok": true
+        },
+        "agent audio clips played in browser": {
+          "got": true,
+          "want": true,
+          "ok": true
+        }
+      },
+      "agent_audio": [
+        {
+          "status": "completed",
+          "utterance": 1,
+          "played_ms": 9079,
+          "duration_ms": 9079
+        },
+        {
+          "status": "completed",
+          "utterance": 3,
+          "played_ms": 4505,
+          "duration_ms": 4505
+        },
+        {
+          "status": "completed",
+          "utterance": 5,
+          "played_ms": 11389,
+          "duration_ms": 11389
+        },
+        {
+          "status": "completed",
+          "utterance": 7,
+          "played_ms": 5584,
+          "duration_ms": 5584
+        },
+        {
+          "status": "completed",
+          "utterance": 9,
+          "played_ms": 9265,
+          "duration_ms": 9265
+        },
+        {
+          "status": "completed",
+          "utterance": 11,
+          "played_ms": 12341,
+          "duration_ms": 12341
+        },
+        {
+          "status": "completed",
+          "utterance": 13,
+          "played_ms": 7883,
+          "duration_ms": 7883
+        }
+      ],
+      "decision_trail": [
+        "call_started",
+        "retailer_verified",
+        "recommendation_made",
+        "stock_checked",
+        "item_added",
+        "cross_sell_offered",
+        "cross_sell_declined",
+        "readback_issued",
+        "readback_delivered",
+        "awaiting_confirmation",
+        "confirmation_deferred",
+        "readback_invalidated",
+        "call_ended"
+      ],
+      "order": null,
+      "tasks": {},
+      "page_errors": []
+    },
+    {
+      "scenario": "half_dozen_hi",
+      "title": "Spoken 'aadha darjan' is six units: order and stock",
+      "retailer": "R064",
+      "passed": true,
+      "repeats": 0,
+      "final_outcome": "order_placed",
+      "turns": [
+        {
+          "state": "verify",
+          "said_lang": "hi",
+          "said": "हाँ जी, बोलिए",
+          "audio_s": 1.6,
+          "heard": "हाजी बोलिये।",
+          "heard_lang": "hi",
+          "stt_s": 2.12,
+          "turn_s": 4.7,
+          "agent": "आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "discovery",
+          "said_lang": "hi",
+          "said": "पैराशूट एक लीटर आधा दर्जन",
+          "audio_s": 2.9,
+          "heard": "पेराशूट एक लीटर आधा दर्जन",
+          "heard_lang": "hi",
+          "stt_s": 3.34,
+          "turn_s": 7.5,
+          "agent": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "anything_else",
+          "said_lang": "hi",
+          "said": "बस इतना ही",
+          "audio_s": 1.4,
+          "heard": "बस इतना ही।",
+          "heard_lang": "hi",
+          "stt_s": 2.08,
+          "turn_s": 4.6,
+          "agent": "एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "cross_sell",
+          "said_lang": "hi",
+          "said": "नहीं, रहने दीजिए",
+          "audio_s": 2.1,
+          "heard": "नहीं, रहने दीजिये।",
+          "heard_lang": "hi",
+          "stt_s": 2.39,
+          "turn_s": 5.5,
+          "agent": "कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। कुल 1968 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?",
+          "agent_lang": "hi",
+          "flags": []
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "hi",
+          "said": "हाँ, कन्फर्म कर दीजिए",
+          "audio_s": 2.2,
+          "heard": "हाँ, कन सर्म कर दीजी",
+          "heard_lang": "hi",
+          "stt_s": 2.77,
+          "turn_s": 6.1,
+          "agent": "धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1968 रुपये। नमस्ते!",
+          "agent_lang": "hi",
+          "flags": []
+        }
+      ],
+      "checks": {
+        "outcome": {
+          "got": "order_placed",
+          "want": "order_placed",
+          "ok": true
+        },
+        "orders": {
+          "got": 1,
+          "want": 1,
+          "ok": true
+        },
+        "total": {
+          "got": "1968.00",
+          "want": "1968.00",
+          "ok": true
+        },
+        "lines": {
+          "got": {
+            "P003": 6
+          },
+          "want": {
+            "P003": 6
+          },
+          "ok": true
+        },
+        "confirmation_status": {
+          "got": "confirmed",
+          "want": "confirmed",
+          "ok": true
+        },
+        "stock D007/P003": {
+          "got": 130,
+          "want": 130,
+          "ok": true
+        },
+        "agent audio clips played in browser": {
+          "got": true,
+          "want": true,
+          "ok": true
+        }
+      },
+      "agent_audio": [
+        {
+          "status": "completed",
+          "utterance": 1,
+          "played_ms": 9079,
+          "duration_ms": 9079
+        },
+        {
+          "status": "completed",
+          "utterance": 3,
+          "played_ms": 4505,
+          "duration_ms": 4505
+        },
+        {
+          "status": "completed",
+          "utterance": 5,
+          "played_ms": 4853,
+          "duration_ms": 4853
+        },
+        {
+          "status": "completed",
+          "utterance": 7,
+          "played_ms": 9265,
+          "duration_ms": 9265
+        },
+        {
+          "status": "completed",
+          "utterance": 9,
+          "played_ms": 11505,
+          "duration_ms": 11505
+        }
+      ],
+      "decision_trail": [
+        "call_started",
+        "retailer_verified",
+        "stock_checked",
+        "item_added",
+        "cross_sell_offered",
+        "cross_sell_declined",
+        "readback_issued",
+        "readback_delivered",
+        "awaiting_confirmation",
+        "confirmation_accepted",
+        "order_saved",
+        "call_ended"
+      ],
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-879DB5A9",
+        "session_id": "CALL-9145022B8F21",
+        "idempotency_key": "CALL-9145022B8F21:v1:a3443b1176a14f62",
+        "retailer_id": "R064",
+        "retailer": {
+          "name": "Mahalaxmi Agency",
+          "city": "Indore",
+          "state": "Madhya Pradesh"
+        },
+        "distributor_id": "D007",
+        "confirmation_status": "confirmed",
+        "confirmed_at": "2026-11-20T11:00:00+05:30",
+        "confirmation": {
+          "method": "explicit_voice_yes_after_full_readback",
+          "basket_version": 1,
+          "readback_hash": "a3443b1176a14f62b7d822540c7a0c3989a3f3a9ae2f1c04d0a9a216c382a013",
+          "retailer_utterance": "हाँ, कन सर्म कर दीजी"
+        },
+        "currency": "INR",
+        "total_value": "1968.00",
+        "total_value_paise": 196800,
+        "price_basis": "Distributor_Billing_Price_INR",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P003",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "1 litre",
+            "selling_unit": "piece",
+            "quantity": 6,
+            "unit_billing_price": "328.00",
+            "line_value": "1968.00"
+          }
+        ],
+        "stock_reservation": [
+          {
+            "sku_id": "P003",
+            "stock_before": 136,
+            "stock_after": 130
+          }
+        ],
+        "source": {
+          "channel": "ai_telecalling_prototype",
+          "simulated_call": true,
+          "synthetic_data": true
+        }
+      },
+      "tasks": {},
+      "page_errors": []
+    },
+    {
+      "scenario": "half_dozen_en",
+      "title": "Spoken 'half a dozen' in an English call is six units: order and stock",
+      "retailer": "R064",
+      "passed": true,
+      "repeats": 2,
+      "final_outcome": "order_placed",
+      "turns": [
+        {
+          "state": "verify",
+          "said_lang": "en",
+          "said": "Yes, speaking. Please speak in English.",
+          "audio_s": 3.2,
+          "heard": "Yes, speaking. Please speak in English.",
+          "heard_lang": "en",
+          "stt_s": 2.27,
+          "turn_s": 6.7,
+          "agent": "Sure, I'll continue in English. Which Marico products are running low in your shop right now?",
+          "agent_lang": "en",
+          "flags": []
+        },
+        {
+          "state": "discovery",
+          "said_lang": "en",
+          "said": "Parachute one litre, half a dozen.",
+          "audio_s": 2.4,
+          "heard": "Parachute 1 liter, half a dozen.",
+          "heard_lang": "en",
+          "stt_s": 1.89,
+          "turn_s": 5.4,
+          "agent": "Done — 6 pieces of Parachute Coconut Oil 1 litre. Anything else?",
+          "agent_lang": "en",
+          "flags": []
+        },
+        {
+          "state": "anything_else",
+          "said_lang": "en",
+          "said": "That's all.",
+          "audio_s": 0.9,
+          "heard": "That's all.",
+          "heard_lang": "en",
+          "stt_s": 1.45,
+          "turn_s": 3.2,
+          "agent": "One suggestion: you regularly take Saffola Gold 1 litre, and your last order was 27 days ago. Shall I add 8 packs?",
+          "agent_lang": "en",
+          "flags": []
+        },
+        {
+          "state": "cross_sell",
+          "said_lang": "en",
+          "said": "No, thank you.",
+          "audio_s": 1.2,
+          "heard": "No thank you.",
+          "heard_lang": "en",
+          "stt_s": 1.71,
+          "turn_s": 4.0,
+          "agent": "No problem. Let me read back your order: Parachute Coconut Oil 1 litre — 6 pieces. The total is 1968 rupees. Shall I place exactly this order?",
+          "agent_lang": "en",
+          "flags": []
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "en",
+          "said": "Yes, please place the order.",
+          "audio_s": 1.9,
+          "heard": "Des, please place the order.",
+          "heard_lang": "en",
+          "stt_s": 2.03,
+          "turn_s": 5.0,
+          "agent": "Please say yes or no — shall I place this order?",
+          "agent_lang": "en",
+          "flags": []
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "en",
+          "said": "Yes, please place the order.",
+          "audio_s": 1.9,
+          "heard": "Des, please place the order.",
+          "heard_lang": "en",
+          "stt_s": 2.27,
+          "turn_s": 5.2,
+          "agent": "Please say yes or no — shall I place this order?",
+          "agent_lang": "en",
+          "flags": []
+        },
+        {
+          "state": "order_confirm",
+          "said_lang": "en",
+          "said": "Yes, confirm the order.",
+          "audio_s": 1.9,
+          "heard": "Yes, confirm the order.",
+          "heard_lang": "en",
+          "stt_s": 1.86,
+          "turn_s": 4.8,
+          "agent": "Thank you! Your order has been placed, total 1968 rupees. Goodbye!",
+          "agent_lang": "en",
+          "flags": []
+        }
+      ],
+      "checks": {
+        "outcome": {
+          "got": "order_placed",
+          "want": "order_placed",
+          "ok": true
+        },
+        "orders": {
+          "got": 1,
+          "want": 1,
+          "ok": true
+        },
+        "total": {
+          "got": "1968.00",
+          "want": "1968.00",
+          "ok": true
+        },
+        "lines": {
+          "got": {
+            "P003": 6
+          },
+          "want": {
+            "P003": 6
+          },
+          "ok": true
+        },
+        "confirmation_status": {
+          "got": "confirmed",
+          "want": "confirmed",
+          "ok": true
+        },
+        "stock D007/P003": {
+          "got": 130,
+          "want": 130,
+          "ok": true
+        },
+        "final language": {
+          "got": "en",
+          "want": "en",
+          "ok": true
+        },
+        "agent audio clips played in browser": {
+          "got": true,
+          "want": true,
+          "ok": true
+        }
+      },
+      "agent_audio": [
+        {
+          "status": "completed",
+          "utterance": 1,
+          "played_ms": 9079,
+          "duration_ms": 9079
+        },
+        {
+          "status": "completed",
+          "utterance": 3,
+          "played_ms": 5909,
+          "duration_ms": 5909
+        },
+        {
+          "status": "completed",
+          "utterance": 5,
+          "played_ms": 5027,
+          "duration_ms": 5027
+        },
+        {
+          "status": "completed",
+          "utterance": 7,
+          "played_ms": 7988,
+          "duration_ms": 7988
+        },
+        {
+          "status": "completed",
+          "utterance": 9,
+          "played_ms": 11923,
+          "duration_ms": 11923
+        },
+        {
+          "status": "completed",
+          "utterance": 11,
+          "played_ms": 3019,
+          "duration_ms": 3019
+        },
+        {
+          "status": "completed",
+          "utterance": 13,
+          "played_ms": 3019,
+          "duration_ms": 3019
+        }
+      ],
+      "decision_trail": [
+        "call_started",
+        "language_switched",
+        "retailer_verified",
+        "stock_checked",
+        "item_added",
+        "cross_sell_offered",
+        "cross_sell_declined",
+        "readback_issued",
+        "readback_delivered",
+        "awaiting_confirmation",
+        "confirmation_rejected",
+        "confirmation_rejected",
+        "confirmation_accepted",
+        "order_saved",
+        "call_ended"
+      ],
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-E69E11C8",
+        "session_id": "CALL-9765C3455687",
+        "idempotency_key": "CALL-9765C3455687:v1:a3443b1176a14f62",
+        "retailer_id": "R064",
+        "retailer": {
+          "name": "Mahalaxmi Agency",
+          "city": "Indore",
+          "state": "Madhya Pradesh"
+        },
+        "distributor_id": "D007",
+        "confirmation_status": "confirmed",
+        "confirmed_at": "2026-11-20T11:00:00+05:30",
+        "confirmation": {
+          "method": "explicit_voice_yes_after_full_readback",
+          "basket_version": 1,
+          "readback_hash": "a3443b1176a14f62b7d822540c7a0c3989a3f3a9ae2f1c04d0a9a216c382a013",
+          "retailer_utterance": "Yes, confirm the order."
+        },
+        "currency": "INR",
+        "total_value": "1968.00",
+        "total_value_paise": 196800,
+        "price_basis": "Distributor_Billing_Price_INR",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P003",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "1 litre",
+            "selling_unit": "piece",
+            "quantity": 6,
+            "unit_billing_price": "328.00",
+            "line_value": "1968.00"
+          }
+        ],
+        "stock_reservation": [
+          {
+            "sku_id": "P003",
+            "stock_before": 136,
+            "stock_after": 130
+          }
+        ],
+        "source": {
+          "channel": "ai_telecalling_prototype",
+          "simulated_call": true,
+          "synthetic_data": true
+        }
+      },
+      "tasks": {},
+      "page_errors": []
+    }
+  ]
+}

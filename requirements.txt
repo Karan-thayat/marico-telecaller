@@ -1,0 +1,5 @@
+# Core runtime (text adapter, API, evaluator view, importer). Python 3.11+ (built and tested on 3.13).
+starlette==1.7.0
+uvicorn==0.54.0
+pydantic==2.13.5
+openpyxl==3.1.5

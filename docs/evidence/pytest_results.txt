@@ -1,0 +1,144 @@
+tests/test_api_nlu_and_business_rules.py::test_api_full_call_and_reset PASSED
+tests/test_api_nlu_and_business_rules.py::test_api_non_order_call_creates_no_order PASSED
+tests/test_api_nlu_and_business_rules.py::test_api_hangup_and_stock_tool PASSED
+tests/test_api_nlu_and_business_rules.py::test_clock_endpoint_drives_eligibility PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[Parachute 500 ml ke 15 piece-keywords0-pack0-15-unit] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[\u092a\u0948\u0930\u093e\u0936\u0942\u091f \u092a\u093e\u0901\u091a \u0938\u094c \u090f\u092e \u090f\u0932 \u0915\u0947 \u0926\u0938 \u092a\u0940\u0938 \u0926\u0947 \u0926\u0940\u091c\u093f\u090f-keywords1-pack1-10-unit] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[I want 10 boxes of Parachute 200 ml-keywords2-pack2-10-box] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[do dozen Livon 100 ml-keywords3-pack3-24-dozen] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[Saffola oats ek kilo ke 6 packet-keywords4-pack4-6-unit] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[Set Wet gel 12 piece-keywords5-None-12-unit] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[\u0938\u092b\u094b\u0932\u093e \u0917\u094b\u0932\u094d\u0921 \u092a\u093e\u0901\u091a \u0932\u0940\u091f\u0930 \u0915\u0947 \u0926\u094b \u092a\u0948\u0915-keywords6-pack6-2-unit] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_extracts_product_pack_quantity_unit[twenty five pieces of Nihar 200 ml-keywords7-pack7-25-unit] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[dobara call mat karna-opt_out] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[Please don't call me again-opt_out] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[galat number hai-wrong_person] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[mujhe salesman se baat karni hai-human_request] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[I want to talk to a person-human_request] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[pichhla order galat aaya tha-complaint] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[The last order arrived with the wrong quantity-complaint] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[thoda discount milega?-discount_request] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[abhi busy hoon-busy] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[kal 11 baje call karna-callback_request] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[stock pada hai-shelf_ok] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[Parachute khatam ho gaya-shelf_low] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[bas itna hi-done] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[that's all-done] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[Saffola Gold ka rate kya hai-ask_price] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[aap hi bata do kya lena chahiye-ask_recommendation] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[doosri company wale scheme de rahe hain-competitor_signal] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_intents[Saffola oats hata do-remove_item] PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_does_not_turn_now_not_into_opt_out PASSED
+tests/test_api_nlu_and_business_rules.py::test_parser_handles_corrections_and_vague_quantities PASSED
+tests/test_api_nlu_and_business_rules.py::test_language_detection[haan theek hai bhej do-hinglish] PASSED
+tests/test_api_nlu_and_business_rules.py::test_language_detection[\u0939\u093e\u0901 \u0920\u0940\u0915 \u0939\u0948 \u092d\u0947\u091c \u0926\u0940\u091c\u093f\u090f-hi] PASSED
+tests/test_api_nlu_and_business_rules.py::test_language_detection[Yes please send ten pieces-en] PASSED
+tests/test_api_nlu_and_business_rules.py::test_language_detection[\u0906\u0908 \u0935\u093e\u0902\u091f \u091f\u0947\u0928 \u092a\u0940\u0938\u0947\u0938 \u092a\u094d\u0932\u0940\u091c-en] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[haan-True] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[\u0939\u093e\u0901, \u0915\u0928\u094d\u092b\u0930\u094d\u092e \u0915\u0930 \u0926\u0940\u091c\u093f\u090f-True] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[Yes, please place the order-True] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[ji haan kar do-True] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[ok-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[theek hai-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[hmm-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[haan lekin ruko-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[haan 15 kar do-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[nahi-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[haan aur 5 piece badha do-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[haan pandrah kar do-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_confirmation_vocabulary_is_strict[confirm?-False] PASSED
+tests/test_api_nlu_and_business_rules.py::test_llm_adapter_obeys_the_same_contract_and_cannot_supply_confirmation PASSED
+tests/test_api_nlu_and_business_rules.py::test_llm_parser_cannot_bypass_the_confirmation_gate PASSED
+tests/test_api_nlu_and_business_rules.py::test_quantity_heuristic_is_average_times_cadence_compared_with_last_order PASSED
+tests/test_api_nlu_and_business_rules.py::test_ranking_uses_stated_need_timing_and_availability PASSED
+tests/test_api_nlu_and_business_rules.py::test_recommendations_for_every_retailer_respect_stock_and_moq PASSED
+tests/test_api_nlu_and_business_rules.py::test_cross_sell_is_single_stocked_and_never_mislabels_a_hint_as_history PASSED
+tests/test_api_nlu_and_business_rules.py::test_trade_up_hint_only_when_small_pack_is_in_basket PASSED
+tests/test_api_nlu_and_business_rules.py::test_resolver_never_guesses_between_packs_or_products PASSED
+tests/test_happy_path_and_integrity.py::test_fixture1_happy_path_persists_exactly_one_correct_order PASSED
+tests/test_happy_path_and_integrity.py::test_fixture2_second_retailer_and_distributor PASSED
+tests/test_happy_path_and_integrity.py::test_oms_json_has_required_fields PASSED
+tests/test_happy_path_and_integrity.py::test_money_is_exact_and_uses_billing_price_not_mrp PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[hmm] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[ok] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[theek hai] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[achha] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[shayad] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[haan lekin ek minute] PASSED
+tests/test_happy_path_and_integrity.py::test_unclear_acknowledgment_never_creates_an_order[kya?] PASSED
+tests/test_happy_path_and_integrity.py::test_refusal_at_confirmation_creates_no_order PASSED
+tests/test_happy_path_and_integrity.py::test_disconnect_before_confirmation_creates_no_order PASSED
+tests/test_happy_path_and_integrity.py::test_no_order_without_readback_even_if_retailer_says_confirm_early PASSED
+tests/test_happy_path_and_integrity.py::test_edit_after_readback_invalidates_it_and_needs_fresh_full_readback PASSED
+tests/test_happy_path_and_integrity.py::test_model_supplied_confirmation_is_not_sufficient PASSED
+tests/test_happy_path_and_integrity.py::test_finalize_rejects_forged_state PASSED
+tests/test_happy_path_and_integrity.py::test_aggregate_quantity_per_sku_is_checked_against_mapped_distributor_stock PASSED
+tests/test_happy_path_and_integrity.py::test_stock_change_before_commit_blocks_order_and_requires_new_readback PASSED
+tests/test_happy_path_and_integrity.py::test_price_change_before_commit_blocks_order PASSED
+tests/test_happy_path_and_integrity.py::test_duplicate_confirmation_creates_one_order_and_decrements_once PASSED
+tests/test_happy_path_and_integrity.py::test_persistence_failure_rolls_back_and_never_announces_success PASSED
+tests/test_happy_path_and_integrity.py::test_moq_is_enforced PASSED
+tests/test_happy_path_and_integrity.py::test_missing_stock_row_is_unverified_and_not_orderable PASSED
+tests/test_happy_path_and_integrity.py::test_quantity_must_be_a_positive_whole_number[0] PASSED
+tests/test_happy_path_and_integrity.py::test_quantity_must_be_a_positive_whole_number[-3] PASSED
+tests/test_happy_path_and_integrity.py::test_quantity_must_be_a_positive_whole_number[2.5] PASSED
+tests/test_happy_path_and_integrity.py::test_quantity_must_be_a_positive_whole_number[10] PASSED
+tests/test_happy_path_and_integrity.py::test_quantity_must_be_a_positive_whole_number[True] PASSED
+tests/test_happy_path_and_integrity.py::test_distributor_always_comes_from_retailer_master PASSED
+tests/test_happy_path_and_integrity.py::test_history_is_locked_until_verified PASSED
+tests/test_import_and_eligibility.py::test_import_counts_and_source_untouched PASSED
+tests/test_import_and_eligibility.py::test_known_discrepancies_are_reported PASSED
+tests/test_import_and_eligibility.py::test_joins_are_complete PASSED
+tests/test_import_and_eligibility.py::test_invalid_workbook_is_rejected_and_database_untouched PASSED
+tests/test_import_and_eligibility.py::test_scenarios_are_not_runtime_context PASSED
+tests/test_import_and_eligibility.py::test_demo_clock_is_kolkata_and_configurable PASSED
+tests/test_import_and_eligibility.py::test_do_not_call_always_wins[R001] PASSED
+tests/test_import_and_eligibility.py::test_do_not_call_always_wins[R025] PASSED
+tests/test_import_and_eligibility.py::test_do_not_call_always_wins[R082] PASSED
+tests/test_import_and_eligibility.py::test_calling_window_in_local_time PASSED
+tests/test_import_and_eligibility.py::test_cadence_uses_clock_not_stale_column PASSED
+tests/test_import_and_eligibility.py::test_retry_limits PASSED
+tests/test_import_and_eligibility.py::test_consented_callback_overrides_window_but_not_early PASSED
+tests/test_import_and_eligibility.py::test_missing_stock_row_is_unverified_not_available PASSED
+tests/test_import_and_eligibility.py::test_fixture_expectations_match_workbook PASSED
+tests/test_scenarios.py::test_CS01_interested_retailer_orders_parachute_500ml PASSED
+tests/test_scenarios.py::test_CS02_busy_retailer_callback_after_5pm PASSED
+tests/test_scenarios.py::test_CS03_out_of_stock_sku_is_not_added_and_one_alternative_offered PASSED
+tests/test_scenarios.py::test_CS04_quantity_changed_from_10_to_15_before_confirmation PASSED
+tests/test_scenarios.py::test_CS05_language_switch_hindi_to_english_keeps_context PASSED
+tests/test_scenarios.py::test_CS06_previous_order_complaint_is_recorded PASSED
+tests/test_scenarios.py::test_CS07_box_versus_piece_is_clarified_not_converted PASSED
+tests/test_scenarios.py::test_CS08_discount_request_gets_no_invented_discount PASSED
+tests/test_scenarios.py::test_CS09_not_interested_is_respected PASSED
+tests/test_scenarios.py::test_CS10_human_request_is_escalated_without_obstruction PASSED
+tests/test_scenarios.py::test_CS11_ambiguous_quantity_is_clarified PASSED
+tests/test_scenarios.py::test_CS12_sku_ambiguity_small_bottle_is_clarified PASSED
+tests/test_scenarios.py::test_CS13_stock_constraint_states_available_quantity PASSED
+tests/test_scenarios.py::test_CS14_one_contextual_cross_sell_and_refusal_is_accepted PASSED
+tests/test_scenarios.py::test_CS15_wrong_retailer_gets_no_private_data PASSED
+tests/test_scenarios.py::test_CS16_do_not_call_again_is_recorded_and_enforced PASSED
+tests/test_scenarios.py::test_CS17_order_summary_correction_repeats_full_summary PASSED
+tests/test_scenarios.py::test_CS18_unclear_speech_is_never_guessed PASSED
+tests/test_scenarios.py::test_CS19_no_order_but_demand_signal_is_captured PASSED
+tests/test_scenarios.py::test_every_workbook_scenario_has_a_test PASSED
+tests/test_scenarios.py::test_SURPRISE1_hindi_to_english_switch_without_being_asked PASSED
+tests/test_scenarios.py::test_SURPRISE2_out_of_stock_product_then_accepts_alternative PASSED
+tests/test_scenarios.py::test_SURPRISE3_complaint_then_still_orders PASSED
+tests/test_scenarios.py::test_SURPRISE4_quantity_changed_midway_twice PASSED
+tests/test_scenarios.py::test_SURPRISE5_ten_boxes_instead_of_ten_pieces PASSED
+tests/test_scenarios.py::test_SURPRISE6_refuses_order_but_agrees_to_callback PASSED
+tests/test_scenarios.py::test_callback_needs_a_specific_time_and_consent PASSED
+tests/test_scenarios.py::test_callback_outside_permitted_hours_is_not_scheduled PASSED
+tests/test_scenarios.py::test_tool_failure_never_invents_a_result PASSED
+tests/test_scenarios.py::test_repeated_unclear_turns_offer_a_human PASSED
+tests/test_scenarios.py::test_unsupported_language_asks_permission_or_offers_human PASSED
+tests/test_scenarios.py::test_do_not_call_retailers_cannot_be_dialled[R001] PASSED
+tests/test_scenarios.py::test_do_not_call_retailers_cannot_be_dialled[R025] PASSED
+tests/test_scenarios.py::test_do_not_call_retailers_cannot_be_dialled[R082] PASSED
+tests/test_scenarios.py::test_ten_litres_of_saffola_gold_clarifies_pack_then_confirms_count PASSED
+tests/test_scenarios.py::test_same_as_last_time_uses_the_recorded_last_quantity PASSED
+tests/test_scenarios.py::test_price_and_pack_questions_are_answered_from_the_catalogue PASSED
+tests/test_scenarios.py::test_misheard_quantity_is_not_silently_replaced_by_the_suggestion PASSED
+======================= 143 passed, 1 warning in 12.00s ========================

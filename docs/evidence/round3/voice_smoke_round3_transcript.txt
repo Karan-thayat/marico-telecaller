@@ -1,0 +1,417 @@
+ 17 files changed, 2512 insertions(+), 427 deletions(-)
+380 passed, 1 warning in 133.47s (0:02:13)
+143 passed, 1 warning in 25.27s
+99 passed, 1 warning in 16.18s
+
+=== happy_hi: PASS — Spoken Hindi happy path (Fixture 1)
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी, बोलिये।' (hi, STT 7.22s, turn 10.0s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेरा शूट का स्टॉक कम है।' (hi, STT 2.54s, turn 5.6s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard '10 पीस कर दिजिए' (hi, STT 2.24s, turn 4.9s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.87s, turn 4.2s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'हाँ, दस लीटर भेज देना' -> heard 'हाँ, 10 लीटर भेज देना' (hi, STT 2.77s, turn 6.3s) 
+   agent [hi]: सफोला गोल्ड का 1 लीटर या 5 लीटर — कौन सा पैक चाहिए?
+   retailer says [hi] 'एक लीटर वाला' -> heard 'एक लीतर वाला.' (hi, STT 2.16s, turn 4.7s) 
+   agent [hi]: तो सफोला गोल्ड 1 लीटर के 10 पैक — सही है?
+   retailer says [hi] 'जी हाँ, सही है' -> heard 'जी हाँ, सही है.' (hi, STT 2.29s, turn 5.4s) 
+   agent [hi]: ठीक है, सफोला गोल्ड 1 लीटर — 10 पैक। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस; सफोला गोल्ड 1 लीटर — 10 पैक। कुल 3440 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन्फर्म कर दीजिये।' (hi, STT 2.66s, turn 6.1s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 3440 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 3440.00 want 3440.00 -> ok
+   check lines: got {'P001': 10, 'P006': 10} want {'P001': 10, 'P006': 10} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P001: got 16 want 16 -> ok
+   check stock D007/P006: got 9 want 9 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== callback_hi: PASS — Busy retailer asks for a callback after 5 (non-order outcome)
+   retailer says [hi] 'अभी बिज़ी हूँ, पाँच बजे के बाद कॉल करना' -> heard 'अभी बिजी हों, पांच बजे के बाद कॉल करना' (hi, STT 3.31s, turn 8.1s) 
+   agent [hi]: ठीक है, मैं आज शाम 5 बजे कॉल करूँगी। धन्यवाद, नमस्ते!
+   check outcome: got callback_scheduled want callback_scheduled -> ok
+   check orders: got 0 want 0 -> ok
+   check callbacks: got 1 want 1 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== switch_en: PASS (after 1 repeated utterance(s)) — Hindi to English switch, quantity changed midway, cross-sell refused (Fixture 2 retailer)
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी, बोलिये.' (hi, STT 2.61s, turn 5.4s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [en] 'I want ten pieces of Parachute two hundred M L' -> heard 'I want 10 pieces of parachute 200 ml.' (en, STT 2.49s, turn 6.9s) 
+   agent [en]: Sure, I'll continue in English. Done — 10 pieces of Parachute Coconut Oil 200 ml. Anything else?
+   retailer says [en] 'Actually, make it fifteen pieces instead of ten' -> heard 'Actually, make it 15 pieces instead of 10.' (en, STT 2.28s, turn 6.7s) 
+   agent [en]: Updated — Parachute Coconut Oil 200 ml is now 15 pieces. Anything else?
+   retailer says [en] "That's all" -> heard "That's all." (en, STT 1.81s, turn 3.6s) 
+   agent [en]: One suggestion: you are taking the smaller pack; the larger Parachute Coconut Oil 500 ml is also in stock. Shall I add 2 pieces?
+   retailer says [en] 'No thanks' -> heard 'No thanks.' (en, STT 1.43s, turn 3.4s) 
+   agent [en]: No problem. Let me read back your order: Parachute Coconut Oil 200 ml — 15 pieces. The total is 1260 rupees. Shall I place exactly this order?
+   retailer says [en] 'Yes, please place the order' -> heard 'S. Please place the order.' (en, STT 2.01s, turn 4.9s) 
+   agent [en]: Please say yes or no — shall I place this order?
+   retailer says [en] 'Yes, please place the order' -> heard 'Yes, please place the order.' (en, STT 2s, turn 5.1s) 
+   agent [en]: Thank you! Your order has been placed, total 1260 rupees. Goodbye!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1260.00 want 1260.00 -> ok
+   check lines: got {'P002': 15} want {'P002': 15} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D003/P002: got 119 want 119 -> ok
+   check final language: got en want en -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== optout_hi: PASS — Retailer says do not call again
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये' (hi, STT 2.11s, turn 4.8s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'दोबारा कॉल मत करना' -> heard 'दोबारा कॉल मत करना' (hi, STT 1.95s, turn 4.9s) 
+   agent [hi]: ठीक है, मैं आपका नंबर कॉल लिस्ट से हटा रही हूँ। अब आपको यह कॉल नहीं आएगा। असुविधा के लिए क्षमा करें। नमस्ते।
+   check outcome: got opted_out want opted_out -> ok
+   check orders: got 0 want 0 -> ok
+   check opt_outs: got 1 want 1 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== human_en: PASS — Retailer asks for a sales representative
+   retailer says [en] 'Yes, go ahead' -> heard 'Yes, go ahead.' (en, STT 1.75s, turn 4.0s) 
+   agent [en]: Sure, I'll continue in English. Which Marico products are running low in your shop right now?
+   retailer says [en] 'I want to speak to a sales representative' -> heard 'I want to speak to a sales representative.' (en, STT 2.29s, turn 6.3s) 
+   agent [en]: Of course. I have logged your request and a sales representative will call you. Thank you, goodbye!
+   check outcome: got handoff want handoff -> ok
+   check orders: got 0 want 0 -> ok
+   check handoffs: got 1 want 1 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== disconnect_hi: PASS — Draft built by voice, then the line drops before confirmation
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये' (hi, STT 2.08s, turn 4.8s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'सफोला गोल्ड दस लीटर भेज देना' -> heard 'सफोला गोल्ड दस लीटर भेज देना' (hi, STT 2.85s, turn 6.7s) 
+   agent [hi]: सफोला गोल्ड का 1 लीटर या 5 लीटर — कौन सा पैक चाहिए?
+   retailer says [hi] 'एक लीटर वाला' -> heard 'एक लीटर वाला.' (hi, STT 1.65s, turn 4.1s) 
+   agent [hi]: तो सफोला गोल्ड 1 लीटर के 10 पैक — सही है?
+   retailer says [hi] 'जी हाँ, सही है' -> heard 'जी हाँ सही है' (hi, STT 1.93s, turn 4.8s) 
+   agent [hi]: ठीक है, सफोला गोल्ड 1 लीटर — 10 पैक। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.81s, turn 4.3s) 
+   agent [hi]: एक सुझाव: पैराशूट कोकोनट ऑयल 500 एम एल आप नियमित लेते हैं और पिछला ऑर्डर 44 दिन पहले था। क्या 9 पीस जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.26s, turn 5.4s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: सफोला गोल्ड 1 लीटर — 10 पैक। कुल 1680 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [] '(retailer hangs up)' -> heard '' (None, STT Nones, turn Nones) 
+   agent [None]: 
+   check outcome: got disconnected want disconnected -> ok
+   check orders: got 0 want 0 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== barge_correction_hi: PASS (after 2 repeated utterance(s)) — Retailer talks over the read-back with a correction (barge-in)
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी, बोलिये.' (hi, STT 1.97s, turn 4.8s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉक कन है।' (hi, STT 2.43s, turn 5.5s) ['not_understood']
+   agent [hi]: माफ़ कीजिए, मैं ठीक से समझ नहीं पाई। कृपया दोबारा बताइए। आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉक कम है।' (hi, STT 2.31s, turn 5.4s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard '10 पीस कर दीजिये' (hi, STT 1.97s, turn 4.6s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.88s, turn 4.2s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिए' (hi, STT 2.06s, turn 5.3s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- retailer starts talking while the read-back is still playing
+   retailer says [hi] 'नहीं, पंद्रह कर दीजिए' -> heard 'नहीं, पंदा का दीजिये।' (hi, STT 2.63s, turn 5.9s) 
+   agent [hi]: ठीक है, ऑर्डर प्लेस नहीं किया। क्या बदलना है?
+   -- the correction was not understood; the retailer repeats it
+   retailer says [hi] 'पैराशूट पंद्रह पीस कर दीजिए' -> heard 'पैरा शूट 15 पीस कर दिजिये' (hi, STT 2.78s, turn 6.3s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल अब 15 पीस कर दिया। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.94s, turn 4.4s) 
+   agent [hi]: आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 15 पीस। कुल 2640 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन सर्म कर दीजिये' (hi, STT 2.28s, turn 5.6s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 2640 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 2640.00 want 2640.00 -> ok
+   check lines: got {'P001': 15} want {'P001': 15} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P001: got 11 want 11 -> ok
+   check decision trail has agent_interrupted: got True want True -> ok
+   check decision trail has readback_interrupted: got True want True -> ok
+   check decision trail has readback_delivered: got True want True -> ok
+   check decision trail has order_saved: got True want True -> ok
+   check order saved only after a delivered read-back: got True want True -> ok
+   check assistant audio stopped by the retailer's voice: got True want True -> ok
+   check basket after spoken correction: got {'P001': 15} want {'P001': 15} -> ok
+   check no order at the moment of interruption: got 0 want 0 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== yes_mid_readback_hi: PASS — Retailer says yes halfway through the read-back: not confirmable until it is heard in full
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये' (hi, STT 1.98s, turn 4.7s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉप कम है पेराशूट का स्टॉप कम है पेराशूट का स्टॉप कम है पेराशूट का स्टॉप कम है पेराशूट' (hi, STT 5.36s, turn 8.5s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard 'दस पीस कर डिजी' (hi, STT 3.7s, turn 6.5s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 3.19s, turn 5.5s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.34s, turn 5.5s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- retailer says yes about four seconds into the read-back, before the total has been spoken
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन फर्म कर दीजिये' (hi, STT 2.6s, turn 5.9s) 
+   agent [hi]: मैं पूरा ऑर्डर एक बार फिर सुनाती हूँ। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन फर्म कर दीजिये।' (hi, STT 2.86s, turn 6.2s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1760.00 want 1760.00 -> ok
+   check lines: got {'P001': 10} want {'P001': 10} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P001: got 16 want 16 -> ok
+   check decision trail has readback_interrupted: got True want True -> ok
+   check decision trail has confirmation_rejected: got True want True -> ok
+   check decision trail has readback_delivered: got True want True -> ok
+   check decision trail has order_saved: got True want True -> ok
+   check order saved only after a delivered read-back: got True want True -> ok
+   check assistant audio stopped by the retailer's voice: got True want True -> ok
+   check no order from a yes over an unfinished read-back: got 0 want 0 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== echo_leak_hi: PASS — The assistant's own read-back leaks into the microphone and is not treated as the retailer
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी, बोलिये.' (hi, STT 2.14s, turn 4.9s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेरा शूट का स्टॉप कम है।' (hi, STT 2.79s, turn 5.9s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard '10 पीस कर दीजिये' (hi, STT 2.36s, turn 5.3s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 2.25s, turn 4.6s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये' (hi, STT 2.52s, turn 5.4s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- the assistant's own read-back is fed into the microphone while it plays (loudspeaker echo)
+   retailer says [hi] 'कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल ' -> heard 'कोई बात नहीं, आपका order 12 देती हूँ, तैरा शूट को कोनर टोयल 500 ml, 10 पीस, कुल 1760 रुपए, क्या मैं यही order प्लेस कर दूँ?' (hi, STT 8.48s, turn 23.4s) ['echo']
+   agent [hi]: 
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन्सर्म कर दीजिये।' (hi, STT 2.59s, turn 6.0s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1760.00 want 1760.00 -> ok
+   check lines: got {'P001': 10} want {'P001': 10} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P001: got 16 want 16 -> ok
+   check decision trail has echo_discarded: got True want True -> ok
+   check decision trail has readback_delivered: got True want True -> ok
+   check decision trail has order_saved: got True want True -> ok
+   check order saved only after a delivered read-back: got True want True -> ok
+   check echo turn flagged by the server: got True want True -> ok
+   check echo added no retailer turn: got 0 want 0 -> ok
+   check no order from echo: got 0 want 0 -> ok
+   check basket unchanged by echo: got {'P001': 10} want {'P001': 10} -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== playback_failure_hi: PASS — Read-back audio fails to play: a yes is not accepted until a fresh read-back is heard
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये।' (hi, STT 2.26s, turn 4.9s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉप कम है।' (hi, STT 2.93s, turn 6.0s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard 'दस पीस कर दिजिये' (hi, STT 2.52s, turn 5.4s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.96s, turn 4.3s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.51s, turn 5.5s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन सरम कर दीजिये।' (hi, STT 2.95s, turn 6.2s) 
+   agent [hi]: मैं पूरा ऑर्डर एक बार फिर सुनाती हूँ। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन फर्म कर दीजिये।' (hi, STT 2.67s, turn 6.1s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1760.00 want 1760.00 -> ok
+   check lines: got {'P001': 10} want {'P001': 10} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P001: got 16 want 16 -> ok
+   check decision trail has readback_playback_failed: got True want True -> ok
+   check decision trail has confirmation_rejected: got True want True -> ok
+   check decision trail has readback_delivered: got True want True -> ok
+   check decision trail has order_saved: got True want True -> ok
+   check order saved only after a delivered read-back: got True want True -> ok
+   check read-back marked failed when its audio could not be fetched: got failed want failed -> ok
+   check failed read-back not confirmable: got False want False -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== mic_lost_hi: PASS — Microphone disconnects after the read-back: the draft stays a draft
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये।' (hi, STT 1.96s, turn 4.8s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉप कम है।' (hi, STT 2.58s, turn 5.8s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard '10 पीस कर डीजिये' (hi, STT 2.32s, turn 5.1s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.95s, turn 4.4s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.1s, turn 5.0s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- microphone is disconnected after the complete read-back was heard
+   check outcome: got disconnected want disconnected -> ok
+   check orders: got 0 want 0 -> ok
+   check stock D007/P001: got 26 want 26 -> ok
+   check read-back had been delivered: got True want True -> ok
+   check call stays open, nothing auto-confirmed: got True want True -> ok
+   check no order after microphone loss: got 0 want 0 -> ok
+   check evaluator told about the lost microphone: got True want True -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== reload_mid_readback_hi: PASS — Browser reload during the read-back, then reconnect
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये' (hi, STT 1.88s, turn 4.5s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉप कम है।' (hi, STT 2.48s, turn 5.6s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard 'दस पीस कर दीजे' (hi, STT 3.94s, turn 6.7s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 1.78s, turn 4.2s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.07s, turn 5.0s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- the browser page is reloaded while the read-back is playing
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन फर्म कर दीजिये।' (hi, STT 2.29s, turn 5.6s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1760.00 want 1760.00 -> ok
+   check lines: got {'P001': 10} want {'P001': 10} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P001: got 16 want 16 -> ok
+   check decision trail has client_reconnected: got True want True -> ok
+   check decision trail has readback_delivered: got True want True -> ok
+   check decision trail has order_saved: got True want True -> ok
+   check order saved only after a delivered read-back: got True want True -> ok
+   check no order at reload: got 0 want 0 -> ok
+   check interrupted read-back was not delivered: got False want False -> ok
+   check fresh read-back after reconnect: got True want True -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== defer_confirm_hi: PASS — Spoken 'kal confirm karunga' at the read-back: no order, no stock change, no callback without consent
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी बोलिये।' (hi, STT 1.96s, turn 4.9s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉप कम है।' (hi, STT 2.59s, turn 5.7s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard '10 पीस कर दीजिये' (hi, STT 2s, turn 4.8s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही.' (hi, STT 2.08s, turn 4.5s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.22s, turn 5.2s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- retailer defers instead of confirming
+   retailer says [hi] 'कल कन्फर्म करूँगा' -> heard 'कलकं सर्मकरुंगा' (hi, STT 3.74s, turn 6.4s) 
+   agent [hi]: कृपया हाँ या ना में बताइए — क्या मैं यह ऑर्डर प्लेस कर दूँ?
+   -- retailer declines the callback offer / gives no confirmation
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.3s, turn 5.4s) 
+   agent [hi]: ठीक है, ऑर्डर प्लेस नहीं किया। क्या बदलना है?
+   check orders: got 0 want 0 -> ok
+   check callbacks: got 0 want 0 -> ok
+   check stock D007/P001: got 26 want 26 -> ok
+   check read-back had been delivered in full before the deferral: got True want True -> ok
+   check no order right after the deferral: got 0 want 0 -> ok
+   check no callback scheduled without consent: got 0 want 0 -> ok
+   check reply does not announce an order: got False want False -> ok
+   check call did not end as an order: got True want True -> ok
+   check no order lines saved: got 0 want 0 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== defer_confirm_en: PASS (after 1 repeated utterance(s)) — Spoken 'I will confirm tomorrow' at the read-back: no order, no stock change, no callback without consent
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी, बोलिये' (hi, STT 2s, turn 4.7s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेराशूट का स्टॉप कन है।' (hi, STT 2.54s, turn 5.6s) ['not_understood']
+   agent [hi]: माफ़ कीजिए, मैं ठीक से समझ नहीं पाई। कृपया दोबारा बताइए। आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट का स्टॉक कम है' -> heard 'पेरा शूट का स्टॉप कम है।' (hi, STT 2.33s, turn 5.4s) 
+   agent [hi]: पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?
+   retailer says [hi] 'दस पीस कर दीजिए' -> heard 'दस्पीस कर दीजिये' (hi, STT 2.17s, turn 5.0s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 2.08s, turn 4.6s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.33s, turn 5.2s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   -- retailer defers instead of confirming
+   retailer says [en] 'I will confirm tomorrow.' -> heard 'I will confirm tomorrow.' (en, STT 1.66s, turn 4.5s) 
+   agent [hi]: ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?
+   -- retailer declines the callback offer / gives no confirmation
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.27s, turn 5.2s) 
+   agent [hi]: ठीक है। ऑर्डर प्लेस नहीं किया गया है। धन्यवाद, नमस्ते!
+   check orders: got 0 want 0 -> ok
+   check callbacks: got 0 want 0 -> ok
+   check stock D007/P001: got 26 want 26 -> ok
+   check read-back had been delivered in full before the deferral: got True want True -> ok
+   check no order right after the deferral: got 0 want 0 -> ok
+   check no callback scheduled without consent: got 0 want 0 -> ok
+   check reply does not announce an order: got False want False -> ok
+   check call did not end as an order: got True want True -> ok
+   check no order lines saved: got 0 want 0 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== half_dozen_hi: PASS — Spoken 'aadha darjan' is six units: order and stock
+   retailer says [hi] 'हाँ जी, बोलिए' -> heard 'हाजी, बोलिये' (hi, STT 1.98s, turn 4.6s) 
+   agent [hi]: आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?
+   retailer says [hi] 'पैराशूट एक लीटर आधा दर्जन' -> heard 'पेराशूट एक लीटर आधा दर्जन।' (hi, STT 3.1s, turn 7.2s) 
+   agent [hi]: ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?
+   retailer says [hi] 'बस इतना ही' -> heard 'बस इतना ही।' (hi, STT 2.07s, turn 4.4s) 
+   agent [hi]: एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 8 पैक जोड़ दूँ?
+   retailer says [hi] 'नहीं, रहने दीजिए' -> heard 'नहीं, रहने दीजिये।' (hi, STT 2.6s, turn 5.6s) 
+   agent [hi]: कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। कुल 1968 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?
+   retailer says [hi] 'हाँ, कन्फर्म कर दीजिए' -> heard 'हाँ, कन सर्म कर दीजिये।' (hi, STT 2.66s, turn 6.0s) 
+   agent [hi]: धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1968 रुपये। नमस्ते!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1968.00 want 1968.00 -> ok
+   check lines: got {'P003': 6} want {'P003': 6} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P003: got 130 want 130 -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== half_dozen_en: PASS (after 2 repeated utterance(s)) — Spoken 'half a dozen' in an English call is six units: order and stock
+   retailer says [en] 'Yes, speaking. Please speak in English.' -> heard 'Yes, speaking. Please speak in English.' (en, STT 2.5s, turn 6.7s) 
+   agent [en]: Sure, I'll continue in English. Which Marico products are running low in your shop right now?
+   retailer says [en] 'Parachute one litre, half a dozen.' -> heard 'Parachute 1 liter, half a dozen.' (en, STT 2.11s, turn 5.7s) 
+   agent [en]: Done — 6 pieces of Parachute Coconut Oil 1 litre. Anything else?
+   retailer says [en] "That's all." -> heard "That's all." (en, STT 1.61s, turn 3.4s) 
+   agent [en]: One suggestion: you regularly take Saffola Gold 1 litre, and your last order was 27 days ago. Shall I add 8 packs?
+   retailer says [en] 'No, thank you.' -> heard 'No thank you.' (en, STT 1.74s, turn 4.0s) 
+   agent [en]: No problem. Let me read back your order: Parachute Coconut Oil 1 litre — 6 pieces. The total is 1968 rupees. Shall I place exactly this order?
+   retailer says [en] 'Yes, please place the order.' -> heard 'Desk please place the order.' (en, STT 2.22s, turn 5.3s) 
+   agent [en]: Please say yes or no — shall I place this order?
+   retailer says [en] 'Yes, please place the order.' -> heard 'Des, please place the order.' (en, STT 1.89s, turn 4.8s) 
+   agent [en]: Please say yes or no — shall I place this order?
+   retailer says [en] 'Yes, confirm the order.' -> heard 'Yes, confirm the order.' (en, STT 2.1s, turn 5.1s) 
+   agent [en]: Thank you! Your order has been placed, total 1968 rupees. Goodbye!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 1968.00 want 1968.00 -> ok
+   check lines: got {'P003': 6} want {'P003': 6} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D007/P003: got 130 want 130 -> ok
+   check final language: got en want en -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+=== marathi_mr: PASS (after 2 repeated utterance(s)) — Marathi call end to end (Hindi voices reading Marathi on both sides)
+   retailer says [mr] 'हो हो, बोला' -> heard 'हो हो, बुला!' (mr, STT 4.01s, turn 6.6s) 
+   agent [mr]: धन्यवाद. आता दोन मिनिटे बोलू शकतो का?
+   retailer says [mr] 'हो हो, बोला' -> heard 'hoho, bola.' (mr, STT 3.47s, turn 5.9s) 
+   agent [mr]: तुमच्या दुकानात सध्या Marico चा कोणता माल कमी आहे?
+   retailer says [mr] 'सफोला गोल्ड एक लिटरचे पाच पॅक द्या' -> heard 'सफोल अकोल्ड एक लितर चे पाच पैग दिया' (mr, STT 6.48s, turn 10.9s) 
+   agent [mr]: कोणते प्रॉडक्ट — सफोला गोल्ड किंवा सफोला एक्टिव?
+   retailer says [mr] 'सफोला गोल्ड एक लिटर' -> heard 'सफोला गोल्ड एक लिटर' (mr, STT 4.44s, turn 7.5s) 
+   agent [mr]: ठीक आहे, सफोला गोल्ड 1 लिटर — 5 पॅक. आणखी काही?
+   retailer says [mr] 'नाही नको' -> heard 'नाही नको।' (mr, STT 3.52s, turn 5.6s) 
+   agent [mr]: एक सूचना: सफोला एक्टिव 1 लिटर तुम्ही नियमित घेता आणि मागची ऑर्डर 38 दिवसांपूर्वी होती. 5 पॅक जोडू का?
+   retailer says [mr] 'नाही नको' -> heard 'नाही नको' (mr, STT 3.12s, turn 5.3s) 
+   agent [mr]: काही हरकत नाही. तुमची ऑर्डर पुन्हा सांगते: सफोला गोल्ड 1 लिटर — 5 पॅक. एकूण 840 रुपये. हीच ऑर्डर प्लेस करू का?
+   retailer says [mr] 'होय, ऑर्डर कन्फर्म करा' -> heard 'होए आड़र कन सर्म करा' (mr, STT 4.36s, turn 7.7s) 
+   agent [mr]: कृपया हो किंवा नाही सांगा — ही ऑर्डर प्लेस करू का?
+   retailer says [mr] 'होय, ऑर्डर कन्फर्म करा' -> heard 'होए, आडर कंसर्म करा' (mr, STT 4.98s, turn 8.4s) 
+   agent [mr]: कृपया हो किंवा नाही सांगा — ही ऑर्डर प्लेस करू का?
+   retailer says [mr] 'होय, ऑर्डर कन्फर्म करा' -> heard 'होए, order confirm करा' (mr, STT 4.18s, turn 7.6s) 
+   agent [mr]: धन्यवाद! तुमची ऑर्डर नोंदवली आहे, एकूण 840 रुपये. नमस्कार!
+   check outcome: got order_placed want order_placed -> ok
+   check orders: got 1 want 1 -> ok
+   check total: got 840.00 want 840.00 -> ok
+   check lines: got {'P006': 5} want {'P006': 5} -> ok
+   check confirmation_status: got confirmed want confirmed -> ok
+   check stock D003/P006: got 162 want 162 -> ok
+   check final language: got mr want mr -> ok
+   check agent audio clips played in browser: got True want True -> ok
+
+17/17 scenarios passed. Log: docs/evidence/round3/voice_smoke_round3.json
+voice exit 0
+ui3 exit 0
+ui2 exit 1

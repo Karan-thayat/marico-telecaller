@@ -1,0 +1,5 @@
+# Optional: local offline voice (Whisper STT via sherpa-onnx, Piper TTS). Not needed for Chrome Web Speech mode.
+# sherpa-onnx 2.x is required: 1.12.x mis-decodes Whisper Hindi output. piper-tts supplies the phonemiser.
+sherpa-onnx==2.0.3
+piper-tts==1.9.0
+numpy==2.5.3

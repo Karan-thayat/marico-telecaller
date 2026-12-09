@@ -1,0 +1,345 @@
+{
+  "record_type": "Marico telecalling prototype — human voice test record",
+  "generated_at": "2026-12-07T16:07:54.514Z",
+  "privacy": "Text only. No microphone audio is recorded, stored or exported by this application.",
+  "statement": "Entries under tester_verdict, scenario and notes are the tester's own observations. Everything else is copied from the application state.",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "voice_mode_now": "text",
+  "voice_provider": {
+    "available": true,
+    "provider": "local-whisper-piper",
+    "stt": "whisper-turbo (int8, sherpa-onnx)",
+    "tts": {
+      "hi": "hi_IN-priyamvada-medium",
+      "en": "en_GB-alba-medium",
+      "mr": "hi_IN-priyamvada-medium (Hindi voice reading mr; no local mr voice)"
+    },
+    "languages": [
+      "hi",
+      "en",
+      "mr"
+    ],
+    "raw_audio_stored": false
+  },
+  "understanding": {
+    "requested": "rules",
+    "active": "rules",
+    "model": null,
+    "llm_key_configured": false,
+    "reply_mode": "template",
+    "llm_live_verified": false,
+    "note": "Rule parser. Set NLU_PROVIDER=anthropic and ANTHROPIC_API_KEY in the environment to use the LLM adapter (not verified live in this build)"
+  },
+  "languages": [
+    {
+      "language": "Hindi / Hinglish",
+      "code": "hi",
+      "understanding": "automated text tests",
+      "audio": "automated browser-audio test with a synthetic speaker",
+      "human_tested": false
+    },
+    {
+      "language": "English",
+      "code": "en",
+      "understanding": "automated text tests",
+      "audio": "automated browser-audio test with a synthetic speaker",
+      "human_tested": false
+    },
+    {
+      "language": "Marathi",
+      "code": "mr",
+      "understanding": "automated text tests; wording not reviewed by a native speaker",
+      "audio": "automated browser-audio test; the synthetic speaker and the assistant both use a Hindi voice reading Marathi",
+      "human_tested": false
+    }
+  ],
+  "device_checks": {
+    "microphone": {
+      "ok": true,
+      "device": "MediaStreamAudioDestinationNode",
+      "inputs": [],
+      "peak_level": 0.338,
+      "at": "2026-12-07T16:07:36.236Z",
+      "summary": "permission granted · device “MediaStreamAudioDestinationNode” · peak level 0.338 (speech detected)"
+    },
+    "speaker": {
+      "ok": true,
+      "reported_by": "tester",
+      "at": "2026-12-07T16:07:41.640Z",
+      "summary": "tester reports the test sentence was heard"
+    },
+    "recognition": {
+      "ok": true,
+      "heard_text": "पेराशूट पाद सो एम, एल के दस पीट्स, पाद सो एम, एल के दस पीट्स, पाद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद सा",
+      "language": "hi",
+      "audio_seconds": 3.9,
+      "stt_seconds": 7,
+      "at": "2026-12-07T16:07:53.483Z",
+      "summary": "heard “पेराशूट पाद सो एम, एल के दस पीट्स, पाद सो एम, एल के दस पीट्स, पाद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद सा” (hi, 3.9s audio, 7s to recognise; audio discarded)"
+    }
+  },
+  "calls": [
+    {
+      "session_id": "CALL-7ED52581623E",
+      "retailer_id": "R064",
+      "channel": "text",
+      "started": "2026-12-07T16:07:53.647Z",
+      "tester_verdict": "worked as expected",
+      "scenario": "automated UI check (typed)",
+      "notes": "Filled by scripts/ui_check.py, not by a person.",
+      "language": "hi",
+      "outcome": "order_placed",
+      "order": {
+        "schema_version": "1.0",
+        "order_id": "ORD-20261120-04463D8A",
+        "session_id": "CALL-7ED52581623E",
+        "idempotency_key": "CALL-7ED52581623E:v1:d11981ab0948bbc9",
+        "retailer_id": "R064",
+        "retailer": {
+          "name": "Mahalaxmi Agency",
+          "city": "Indore",
+          "state": "Madhya Pradesh"
+        },
+        "distributor_id": "D007",
+        "confirmation_status": "confirmed",
+        "confirmed_at": "2026-11-20T11:00:00+05:30",
+        "confirmation": {
+          "method": "explicit_voice_yes_after_full_readback",
+          "basket_version": 1,
+          "readback_hash": "d11981ab0948bbc9f7959325beb89fad89625619f98cf1183adcec55619daf67",
+          "retailer_utterance": "haan"
+        },
+        "currency": "INR",
+        "total_value": "1760.00",
+        "total_value_paise": 176000,
+        "price_basis": "Distributor_Billing_Price_INR",
+        "lines": [
+          {
+            "line_no": 1,
+            "sku_id": "P001",
+            "product_name": "Parachute Coconut Oil",
+            "pack_size": "500 ml",
+            "selling_unit": "piece",
+            "quantity": 10,
+            "unit_billing_price": "176.00",
+            "line_value": "1760.00"
+          }
+        ],
+        "stock_reservation": [
+          {
+            "sku_id": "P001",
+            "stock_before": 26,
+            "stock_after": 16
+          }
+        ],
+        "source": {
+          "channel": "ai_telecalling_prototype",
+          "simulated_call": true,
+          "synthetic_data": true
+        }
+      },
+      "order_count_for_this_call": 1,
+      "turns": [
+        {
+          "speaker": "agent",
+          "text": "नमस्ते! मैं Marico डेमो की AI कॉलिंग असिस्टेंट बोल रही हूँ। क्या मेरी बात Mahalaxmi Agency, Indore से हो रही है?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "Haan ji, boliye",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "Parachute ka stock thoda kam hai",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "पिछली बार आपने पैराशूट कोकोनट ऑयल 500 एम एल के 9 पीस लिए थे, 32 दिन पहले। इस बार 8 पीस भेज दूँ, या आप मात्रा बताइए?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "500 ml ke 10 de dijiye",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "ठीक है, पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। और कुछ?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "budget 2000 se zyada nahi",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "ठीक है, ऑर्डर 2000 रुपये के अंदर रखूँगी। और कुछ?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "bas itna hi",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "एक सुझाव: सफोला गोल्ड 1 लीटर आप नियमित लेते हैं और पिछला ऑर्डर 27 दिन पहले था। क्या 1 पैक जोड़ दूँ?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "nahi",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "कोई बात नहीं। आपका ऑर्डर दोहरा देती हूँ: पैराशूट कोकोनट ऑयल 500 एम एल — 10 पीस। कुल 1760 रुपये। क्या मैं यही ऑर्डर प्लेस कर दूँ?",
+          "language": "hi"
+        },
+        {
+          "speaker": "retailer",
+          "text": "haan",
+          "language": null,
+          "input": "text",
+          "understanding": "rules"
+        },
+        {
+          "speaker": "agent",
+          "text": "धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!",
+          "language": "hi"
+        }
+      ],
+      "decision_trail": [
+        {
+          "time_utc": "2026-12-07T16:07:53.641+00:00",
+          "seconds_into_call": 0,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 0,
+          "event": "call_started",
+          "summary": "Simulated call to R064 started; eligibility: 9 SKU(s) due for replenishment; inside window 10:00-12:00"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:53.728+00:00",
+          "seconds_into_call": 0.1,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 0,
+          "event": "retailer_verified",
+          "summary": "Person answering confirmed they are Mahalaxmi Agency; purchase history unlocked"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:53.788+00:00",
+          "seconds_into_call": 0.1,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 0,
+          "event": "recommendation_made",
+          "summary": "Suggested P001 x 8: avg 16/month x 15-day cycle = 8; last order 9, 32 days ago; distributor stock 26; retailer said it is running low"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:53.857+00:00",
+          "seconds_into_call": 0.2,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 0,
+          "event": "stock_checked",
+          "summary": "Stock checked for P001 at D007: 26 available, 10 requested"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:53.858+00:00",
+          "seconds_into_call": 0.2,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "item_added",
+          "summary": "P001 x 10 added to draft"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:53.921+00:00",
+          "seconds_into_call": 0.3,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "budget_set",
+          "summary": "Retailer stated a budget of 2000 rupees (strict)"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:53.989+00:00",
+          "seconds_into_call": 0.3,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "cross_sell_offered",
+          "summary": "One cross-sell offered: P006 x 1 (history)"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:54.087+00:00",
+          "seconds_into_call": 0.4,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "cross_sell_declined",
+          "summary": "Retailer declined the cross-sell P006; not offered again"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:54.089+00:00",
+          "seconds_into_call": 0.4,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "readback_issued",
+          "summary": "Complete read-back generated (utterance 13)"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:54.089+00:00",
+          "seconds_into_call": 0.4,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "awaiting_confirmation",
+          "summary": "Read-back displayed on the text channel; awaiting an explicit yes"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:54.172+00:00",
+          "seconds_into_call": 0.5,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "confirmation_accepted",
+          "summary": "Explicit yes accepted for the delivered read-back of draft version 1: 'haan'"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:54.174+00:00",
+          "seconds_into_call": 0.5,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "order_saved",
+          "summary": "Order ORD-20261120-04463D8A saved: 1 line(s), total 1760.00; stock decremented in the same transaction"
+        },
+        {
+          "time_utc": "2026-12-07T16:07:54.175+00:00",
+          "seconds_into_call": 0.5,
+          "demo_clock": "2026-11-20T11:00:00+05:30",
+          "basket_version": 1,
+          "event": "call_ended",
+          "summary": "Call ended: order_placed"
+        }
+      ],
+      "callbacks": [],
+      "handoffs": [],
+      "opt_outs": [],
+      "demand_signals": []
+    }
+  ]
+}

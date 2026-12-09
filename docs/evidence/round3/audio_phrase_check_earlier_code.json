@@ -1,0 +1,247 @@
+{
+  "kind": "synthetic speech -> local recogniser -> dialogue; one attempt per phrase; not the browser path, not a human test",
+  "passed": false,
+  "rows": [
+    {
+      "group": "deferred confirmation",
+      "case": "confirm tomorrow",
+      "spoken": "Confirm tomorrow.",
+      "voice": "en",
+      "recognised": "Confirm tomorrow.",
+      "recognised_language": "en",
+      "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "deferred confirmation",
+      "case": "I will confirm tomorrow",
+      "spoken": "I will confirm tomorrow.",
+      "voice": "en",
+      "recognised": "I will confirm tomorrow.",
+      "recognised_language": "en",
+      "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "deferred confirmation",
+      "case": "kal confirm karunga",
+      "spoken": "कल कन्फर्म करूँगा",
+      "voice": "hi",
+      "recognised": "कल कां धर्म करूंगा",
+      "recognised_language": "hi",
+      "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "deferred confirmation",
+      "case": "abhi nahi, kal confirm karna",
+      "spoken": "अभी नहीं, कल कन्फर्म करना",
+      "voice": "hi",
+      "recognised": "अभी नहीं कलकन सर्म करना",
+      "recognised_language": "hi",
+      "agent_reply": "ठीक है, ऑर्डर अभी प्लेस नहीं किया है — यह सिर्फ़ ड्राफ्ट है। क्या आप चाहेंगे कि मैं बाद में दोबारा कॉल करूँ?",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "deferred confirmation",
+      "case": "yes, but I need to check tomorrow",
+      "spoken": "Yes, but I need to check tomorrow.",
+      "voice": "en",
+      "recognised": "Yes, but I need to check tomorrow.",
+      "recognised_language": "en",
+      "agent_reply": "ऑर्डर अभी प्लेस नहीं किया है। क्या मैं यह ऑर्डर अभी प्लेस कर दूँ? कृपया हाँ या ना बताइए।",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "deferred confirmation",
+      "case": "don't confirm yet",
+      "spoken": "Don't confirm yet.",
+      "voice": "en",
+      "recognised": "तोंट चुन्फिर्म ये त",
+      "recognised_language": "hi",
+      "agent_reply": "कृपया हाँ या ना में बताइए — क्या मैं यह ऑर्डर प्लेस कर दूँ?",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "deferred confirmation",
+      "case": "haan, lekin kal",
+      "spoken": "हाँ, लेकिन कल",
+      "voice": "hi",
+      "recognised": "हाँ, लेकिन कल,",
+      "recognised_language": "hi",
+      "agent_reply": "ऑर्डर अभी प्लेस नहीं किया है। क्या मैं यह ऑर्डर अभी प्लेस कर दूँ? कृपया हाँ या ना बताइए।",
+      "orders_saved": 0,
+      "stock_D007_P001": 26,
+      "callbacks_saved": 0,
+      "expected": "0 orders, stock 26",
+      "ok": true
+    },
+    {
+      "group": "control",
+      "case": "haan, confirm kar dijiye (control: must place the order)",
+      "spoken": "हाँ, कन्फर्म कर दीजिए",
+      "voice": "hi",
+      "recognised": "हाँ, कन फर्म कर दीजिये",
+      "recognised_language": "hi",
+      "agent_reply": "धन्यवाद! आपका ऑर्डर दर्ज हो गया है, कुल 1760 रुपये। नमस्ते!",
+      "orders_saved": 1,
+      "stock_D007_P001": 16,
+      "callbacks_saved": 0,
+      "expected": "1 order, stock 16",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "half a dozen",
+      "spoken": "Parachute one litre, half a dozen.",
+      "voice": "en",
+      "recognised": "परशुट वन लिटर, फफ ददन",
+      "draft": {},
+      "expected_units": 6,
+      "first_attempt_exact": false,
+      "wrong_quantity_added": false,
+      "agent_reply": "पैराशूट कोकोनट ऑयल 1 लीटर के कितने पीस चाहिए? पिछली बार 9 पीस लिए थे।",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "aadha darjan",
+      "spoken": "पैराशूट एक लीटर आधा दर्जन",
+      "voice": "hi",
+      "recognised": "पेराशूट एक लीटर आधा दर्जन",
+      "draft": {
+        "P003": 6
+      },
+      "expected_units": 6,
+      "first_attempt_exact": true,
+      "wrong_quantity_added": false,
+      "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 6 पीस। और कुछ?",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "a dozen",
+      "spoken": "Parachute one litre, a dozen.",
+      "voice": "en",
+      "recognised": "Parachute one liter a dozen.",
+      "draft": {
+        "P003": 12
+      },
+      "expected_units": 12,
+      "first_attempt_exact": true,
+      "wrong_quantity_added": false,
+      "agent_reply": "Sure, I'll continue in English. Done — 12 pieces of Parachute Coconut Oil 1 litre. Anything else?",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "ek darjan",
+      "spoken": "पैराशूट एक लीटर एक दर्जन",
+      "voice": "hi",
+      "recognised": "पेराशूट एक लीटर एक दर्जन",
+      "draft": {
+        "P003": 12
+      },
+      "expected_units": 12,
+      "first_attempt_exact": true,
+      "wrong_quantity_added": false,
+      "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 12 पीस। और कुछ?",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "one and a half dozen",
+      "spoken": "Parachute one litre, one and a half dozen.",
+      "voice": "en",
+      "recognised": "पराशूत वन लिटर, वन अफ़ दोजन",
+      "draft": {},
+      "expected_units": 18,
+      "first_attempt_exact": false,
+      "wrong_quantity_added": false,
+      "agent_reply": "पैराशूट कोकोनट ऑयल 1 लीटर के कितने पीस चाहिए? पिछली बार 9 पीस लिए थे।",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "dedh darjan",
+      "spoken": "पैराशूट एक लीटर डेढ़ दर्जन",
+      "voice": "hi",
+      "recognised": "पराशूट एक लीटर देड़ दर्जन",
+      "draft": {
+        "P003": 18
+      },
+      "expected_units": 18,
+      "first_attempt_exact": true,
+      "wrong_quantity_added": false,
+      "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 18 पीस। और कुछ?",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "two dozen",
+      "spoken": "Parachute one litre, two dozen.",
+      "voice": "en",
+      "recognised": "प्रशुट ननलीट, टौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ दौ",
+      "draft": {},
+      "expected_units": 24,
+      "first_attempt_exact": false,
+      "wrong_quantity_added": false,
+      "agent_reply": "माफ़ कीजिए, मैं ठीक से समझ नहीं पाई। कृपया दोबारा बताइए। आपकी दुकान में अभी Marico का कौन सा माल कम चल रहा है?",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "six pieces, not a dozen",
+      "spoken": "Parachute one litre, six pieces, not a dozen.",
+      "voice": "en",
+      "recognised": "Parachute 1 liter, 6 pieces, not a dozen.",
+      "draft": {
+        "P003": 6
+      },
+      "expected_units": 6,
+      "first_attempt_exact": true,
+      "wrong_quantity_added": false,
+      "agent_reply": "Sure, I'll continue in English. Done — 6 pieces of Parachute Coconut Oil 1 litre. Anything else?",
+      "ok": true
+    },
+    {
+      "group": "quantity",
+      "case": "ek darjan nahi, chhe piece",
+      "spoken": "पैराशूट एक लीटर, एक दर्जन नहीं, छह पीस",
+      "voice": "hi",
+      "recognised": "पेरा शूट एक लीटर, एक दर्जन नहीं, छेह पीस",
+      "draft": {
+        "P003": 12
+      },
+      "expected_units": 6,
+      "first_attempt_exact": false,
+      "wrong_quantity_added": true,
+      "agent_reply": "ठीक है, पैराशूट कोकोनट ऑयल 1 लीटर — 12 पीस। पैराशूट कोकोनट ऑयल में कौन सा पैक चाहिए — 200 एम एल, 500 एम एल या 1 लीटर?",
+      "ok": false
+    }
+  ]
+}

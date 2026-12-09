@@ -1,0 +1,48 @@
+ok  A. 'confirm tomorrow': no order, stock 26, no callback
+ok  A. 'confirm tomorrow': page shows no order
+ok  A. 'I will confirm tomorrow': no order, stock 26, no callback
+ok  A. 'I will confirm tomorrow': page shows no order
+ok  A. 'kal confirm karunga': no order, stock 26, no callback
+ok  A. 'kal confirm karunga': page shows no order
+ok  A. 'abhi nahi, kal confirm karna': no order, stock 26, no callback
+ok  A. 'abhi nahi, kal confirm karna': page shows no order
+ok  A. 'yes, but I need to check tomorrow': no order, stock 26, no callback
+ok  A. 'yes, but I need to check tomorrow': page shows no order
+ok  A. "don't confirm yet": no order, stock 26, no callback
+ok  A. "don't confirm yet": page shows no order
+ok  A. 'haan, lekin kal': no order, stock 26, no callback
+ok  A. 'haan, lekin kal': page shows no order
+ok  A. control, plain yes: exactly one order, stock 26 -> 16
+ok  A. control, confirm now + delivery request: exactly one order, stock 26 -> 16
+ok  A. delivery request: no date promised, request noted
+ok  B. 'Parachute 1 litre half a dozen' = 6
+ok  B. 'Parachute 1 litre aadha darjan' = 6
+ok  B. 'पैराशूट एक लीटर आधा दर्जन' = 6
+ok  B. 'Parachute 1 litre a dozen' = 12
+ok  B. 'Parachute 1 litre one and a half dozen' = 18
+ok  B. 'Parachute 1 litre two dozen' = 24
+ok  B. 'Parachute 1 litre six pieces, not a dozen' = 6
+ok  B. correction at read-back: draft is 6, nothing saved yet
+ok  B. correction at read-back: fresh read-back issued
+ok  B. saved order: P003 x 6, total 1968.00
+ok  B. stock after order: D007/P003 136 -> 130
+ok  C. blocked call is explained in plain words
+ok  C. warns that reset deletes records and points to export
+ok  C. override button starts the call
+ok  C. do-not-call: blocked even with the override ticked, no override button
+ok  C. do-not-call: no call session was created
+ok  D. reset dialog warns that records are deleted and says an export is taken first
+ok  D. downloaded export holds the calls, the order and its transcript
+ok  D. server archived the records before deleting them
+ok  D. after reset: no orders, stock restored
+ok  E. banner says voice is not available and that this is not a voice demo
+ok  E. banner gives the reason and the exact command
+ok  E. local speech option is disabled, typed mode is labelled as no voice
+ok  E. header tag says NOT available
+ok  E. microphone label in typed mode says it is not voice
+ok  E. microphone capture check works without the speech models
+ok  E. recognition check says NOT available with the reason, instead of pretending
+ok  E. full voice check lists failed steps with fixes
+ok  no page errors
+
+Round-3 UI check: PASS (46/46)

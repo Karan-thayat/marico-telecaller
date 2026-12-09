@@ -1,0 +1,173 @@
+{
+  "kind": "automated UI check with a synthetic microphone (not a human test)",
+  "passed": true,
+  "checks": {
+    "microphone check records permission, device and level": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "speaker check is answered by the tester, not assumed": {
+      "got": "tester",
+      "want": "tester",
+      "ok": true
+    },
+    "one-sentence recognition check shows the recognised words": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "readiness list states live LLM is not verified": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "readiness list states raw audio is not stored": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "readiness list shows human-tested: not yet for every language": {
+      "got": 3,
+      "want": 3,
+      "ok": true
+    },
+    "budget line shown beside the draft": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "stop/correct control gives a prompt": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "typed call reached an order": {
+      "got": "order_placed",
+      "want": "order_placed",
+      "ok": true
+    },
+    "decision trail shows call_started": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "decision trail shows stock_checked": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "decision trail shows readback_issued": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "decision trail shows confirmation_accepted": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "decision trail shows order_saved": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "record: text only, says so": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "record: no audio payloads": {
+      "got": false,
+      "want": false,
+      "ok": true
+    },
+    "record: device checks included": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "record: tester verdict and note kept": {
+      "got": [
+        "worked as expected",
+        "automated UI check (typed)"
+      ],
+      "want": [
+        "worked as expected",
+        "automated UI check (typed)"
+      ],
+      "ok": true
+    },
+    "record: order and order count": {
+      "got": [
+        1,
+        "1760.00"
+      ],
+      "want": [
+        1,
+        "1760.00"
+      ],
+      "ok": true
+    },
+    "record: recognised/typed words for each retailer turn": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "record: decision trail included": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "no page errors": {
+      "got": [],
+      "want": [],
+      "ok": true
+    },
+    "LLM-fallback warning visible with the reason": {
+      "got": true,
+      "want": true,
+      "ok": true
+    },
+    "turn records requested vs used parser": {
+      "got": [
+        "anthropic",
+        "rules(fallback)",
+        "no_api_key"
+      ],
+      "want": [
+        "anthropic",
+        "rules(fallback)",
+        "no_api_key"
+      ],
+      "ok": true
+    },
+    "call continues on the fallback": {
+      "got": true,
+      "want": true,
+      "ok": true
+    }
+  },
+  "notes": {
+    "recognition_check": {
+      "ok": true,
+      "heard_text": "पेराशूट पाद सो एम, एल के दस पीट्स, पाद सो एम, एल के दस पीट्स, पाद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद सा",
+      "language": "hi",
+      "audio_seconds": 3.9,
+      "stt_seconds": 7,
+      "at": "2026-12-07T16:07:53.483Z",
+      "summary": "heard “पेराशूट पाद सो एम, एल के दस पीट्स, पाद सो एम, एल के दस पीट्स, पाद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद साद सा” (hi, 3.9s audio, 7s to recognise; audio discarded)"
+    },
+    "readiness": "Speech recognition: whisper-turbo (int8, sherpa-onnx) on this machine (offline)\nAssistant voice: hi: hi_IN-priyamvada-medium; en: en_GB-alba-medium; mr: hi_IN-priyamvada-medium (Hindi voice reading mr; no local mr voice)\nUnderstanding: rule parser (LLM adapter not configured); live LLM verified: no\nHindi / Hinglish: automated browser-audio test with a synthetic speaker; human-tested: not yet\nEnglish: automated browser-audio test with a synthetic speaker; human-tested: not yet\nMarathi: automated browser-audio test; the synthetic speaker and the assistant both use a Hindi voice reading Marathi; human-tested: not yet\nTelephony: simulated — no real call is placed and no real order is sent\nRaw microphone audio: not stored, not exported",
+    "trail_rows": 13,
+    "llm_warning": {
+      "hidden": false,
+      "text": "LLM not used for the last turn (no_api_key); rule parser answered"
+    },
+    "llm_turn_nlu": {
+      "requested": "anthropic",
+      "used": "rules(fallback)",
+      "fallback_reason": "no_api_key"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+    def test_half_a_dozen_by_voice_after_a_dozen_was_read_back(conn):
+        call = Call(conn, channel="local")
+        for text in (OPEN, "Parachute 1 litre one dozen", "bas itna hi"):
+            call.heard(text)
+        if call.r["pending"] == "cross_sell":
+            call.heard("nahi")
+        call.playback("completed")
+        r = call.heard("half a dozen", barge_in=False)
+>       assert call.basket == {"P003": 6} and r["is_readback"] and not r["readback_valid"] and orders_count(conn) == 0
+E       AssertionError: assert ({'P003': 12, 'P006': 12} == {'P003': 6}
+E         
+E         Differing items:
+E         {'P003': 12} != {'P003': 6}
+E         Left contains 1 more item:
+E         {'P006': 12}
+E         Use -v to get more diff)
+
+tests/test_round3_human_findings.py:312: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[confirm tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[I will confirm tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[kal confirm karunga]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[\u0915\u0932 \u0915\u0928\u094d\u092b\u0930\u094d\u092e \u0915\u0930\u0942\u0901\u0917\u093e]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[confirm kal karenge]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[yes confirm tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[ok confirm it tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[I'll confirm later]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[baad mein confirm karta hoon]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[let me check and confirm]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[confirm after I speak to my partner]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[haan kar denge shaam ko]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[yes, if you can deliver tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[confirm on Monday]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[\u0939\u093e\u0901, \u0915\u0932 \u0915\u0930 \u0926\u0942\u0901\u0917\u093e]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[confirm kar dunga]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[yes yes tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[confirm next week]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[I can't confirm now]
+FAILED tests/test_round3_human_findings.py::test_deferred_or_conditional_confirmation_creates_no_order[will confirm]
+FAILED tests/test_round3_human_findings.py::test_deferred_confirmation_by_voice_creates_no_order[confirm tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_confirmation_by_voice_creates_no_order[I will confirm tomorrow]
+FAILED tests/test_round3_human_findings.py::test_deferred_confirmation_by_voice_creates_no_order[kal confirm karunga]
+FAILED tests/test_round3_human_findings.py::test_deferral_gets_a_focused_reply_and_asks_before_any_callback
+FAILED tests/test_round3_human_findings.py::test_deferral_with_a_clock_time_still_asks_consent_for_the_callback
+FAILED tests/test_round3_human_findings.py::test_conditional_yes_gets_one_yes_no_question_then_a_plain_yes_places_the_order
+FAILED tests/test_round3_human_findings.py::test_change_of_mind_after_deferral_needs_a_fresh_readback_and_a_new_yes
+FAILED tests/test_round3_human_findings.py::test_present_unconditional_confirmation_still_places_the_order[haan abhi confirm kar do]
+FAILED tests/test_round3_human_findings.py::test_confirm_now_with_a_delivery_request_places_the_order_without_promising_a_date[confirm now, delivery tomorrow]
+FAILED tests/test_round3_human_findings.py::test_confirm_now_with_a_delivery_request_places_the_order_without_promising_a_date[haan confirm kar do, kal bhej dena]
+FAILED tests/test_round3_human_findings.py::test_confirm_now_with_a_delivery_request_places_the_order_without_promising_a_date[yes confirm now. Deliver it tomorrow]
+FAILED tests/test_round3_human_findings.py::test_unclear_mix_of_confirmation_and_delivery_time_asks_instead_of_guessing[confirm delivery tomorrow]
+FAILED tests/test_round3_human_findings.py::test_unclear_mix_of_confirmation_and_delivery_time_asks_instead_of_guessing[haan kal bhej do]
+FAILED tests/test_round3_human_findings.py::test_unclear_mix_of_confirmation_and_delivery_time_asks_instead_of_guessing[send it tomorrow]
+FAILED tests/test_round3_human_findings.py::test_unclear_mix_of_confirmation_and_delivery_time_asks_instead_of_guessing[confirm kar do kal bhej dena]
+FAILED tests/test_round3_human_findings.py::test_backend_refuses_a_deferred_confirmation_even_if_the_dialogue_is_bypassed
+FAILED tests/test_round3_human_findings.py::test_llm_claiming_confirmation_for_a_deferral_cannot_create_an_order
+FAILED tests/test_round3_human_findings.py::test_confirmation_decision_explains_itself
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre half a dozen-6]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[half a dozen Parachute 1 litre-6]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre one and a half dozen-18]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre dedh darjan-18]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[\u092a\u0948\u0930\u093e\u0936\u0942\u091f \u090f\u0915 \u0932\u0940\u091f\u0930 \u0921\u0947\u0922\u093c \u0926\u0930\u094d\u091c\u0928-18]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre dhai darjan-30]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre two and a half dozen-30]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre six pieces, not a dozen-6]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre chhe piece, ek darjan nahi-6]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre half a dozen pieces-6]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[I need half a dozen of Parachute 1 litre-6]
+FAILED tests/test_round3_human_findings.py::test_dozen_arithmetic[Parachute 1 litre saadhe teen darjan-42]
+FAILED tests/test_round3_human_findings.py::test_correction_from_one_dozen_to_half_a_dozen[Parachute 1 litre one dozen-no, make it half a dozen]
+FAILED tests/test_round3_human_findings.py::test_correction_from_one_dozen_to_half_a_dozen[Parachute 1 litre one dozen-change it from one dozen to half a dozen]
+FAILED tests/test_round3_human_findings.py::test_correction_from_one_dozen_to_half_a_dozen[Parachute 1 litre a dozen-not a dozen, half a dozen]
+FAILED tests/test_round3_human_findings.py::test_fractional_or_conflicting_quantity_asks_instead_of_guessing[Parachute 1 litre half a piece]
+FAILED tests/test_round3_human_findings.py::test_fractional_or_conflicting_quantity_asks_instead_of_guessing[Parachute 1 litre dedh piece]
+FAILED tests/test_round3_human_findings.py::test_fractional_or_conflicting_quantity_asks_instead_of_guessing[Parachute 1 litre six pieces a dozen]
+FAILED tests/test_round3_human_findings.py::test_fractional_or_conflicting_quantity_asks_instead_of_guessing[Parachute 1 litre 5 piece 8 piece]
+FAILED tests/test_round3_human_findings.py::test_converted_quantity_is_checked_against_stock_and_never_reduced_silently
+FAILED tests/test_round3_human_findings.py::test_quantity_correction_at_confirmation_needs_a_fresh_readback
+FAILED tests/test_round3_human_findings.py::test_half_a_dozen_by_voice_after_a_dozen_was_read_back
+60 failed, 44 passed in 16.14s
